@@ -18,27 +18,18 @@ async function boot() {
 
 $('loginForm').onsubmit = async e => {
   e.preventDefault();
-  if (!sb) {
-    $('loginMsg').textContent = 'Primero configurá Supabase.';
-    return;
-  }
+  if (!sb) { $('loginMsg').textContent = 'Primero configurá Supabase.'; return; }
   $('loginMsg').textContent = 'Ingresando...';
   const { error } = await sb.auth.signInWithPassword({
     email: $('loginEmail').value.trim(),
     password: $('loginPassword').value
   });
-  if (error) {
-    $('loginMsg').textContent = error.message;
-    return;
-  }
+  if (error) { $('loginMsg').textContent = error.message; return; }
   $('loginMsg').textContent = '';
   showApp();
 };
 
-$('logoutBtn').onclick = async () => {
-  await sb.auth.signOut();
-  location.reload();
-};
+$('logoutBtn').onclick = async () => { await sb.auth.signOut(); location.reload(); };
 
 function showApp() {
   $('loginScreen').classList.add('hidden');
@@ -57,10 +48,7 @@ document.querySelectorAll('.nav').forEach(b => b.onclick = () => {
 async function loadAll() {
   for (const t of ['news', 'programs', 'ads']) {
     const { data, error } = await sb.from(t).select('*').order('created_at', { ascending: false });
-    if (error) {
-      console.error(error);
-      continue;
-    }
+    if (error) { console.error(error); continue; }
     records[t] = data || [];
     if ($(t + 'List')) render(t);
   }
@@ -73,10 +61,7 @@ async function loadAll() {
 function render(t) {
   const el = $(t + 'List');
   if (!el) return;
-  if (!records[t].length) {
-    el.innerHTML = '<div class="notice">Todavía no hay registros.</div>';
-    return;
-  }
+  if (!records[t].length) { el.innerHTML = '<div class="notice">Todavía no hay registros.</div>'; return; }
   el.innerHTML = records[t].map(r => {
     const title = r.title || r.name || r.description || r.advertiser || 'Sin título';
     const status = r.published === true ? 'Publicado' : r.active === true ? 'Activo' : 'Borrador / Inactivo';
@@ -143,10 +128,7 @@ $('editorForm').addEventListener('submit', async e => {
   vals.updated_at = new Date().toISOString();
   let q = current.id ? sb.from(current.type).update(vals).eq('id', current.id) : sb.from(current.type).insert(vals);
   const { error } = await q;
-  if (error) {
-    alert(error.message);
-    return;
-  }
+  if (error) { alert(error.message); return; }
   $('editor').close();
   await loadAll();
 });
@@ -154,8 +136,7 @@ $('editorForm').addEventListener('submit', async e => {
 window.deleteRecord = async (t, id) => {
   if (!confirm('¿Eliminar este registro?')) return;
   const { error } = await sb.from(t).delete().eq('id', id);
-  if (error) alert(error.message);
-  else loadAll();
+  if (error) alert(error.message); else loadAll();
 };
 
 async function uploadAdImage(kind) {
@@ -169,20 +150,14 @@ async function uploadAdImage(kind) {
     const url = sb.storage.from('rmg-media').getPublicUrl(path).data.publicUrl;
     $(kind === 'logo' ? 'f_logo_url' : 'f_image_url').value = url;
     $('uploadStatus').textContent = 'Imagen subida. Ahora tocá GUARDAR.';
-  } catch (e) {
-    alert(e.message);
-    $('uploadStatus').textContent = e.message;
-  }
+  } catch (e) { alert(e.message); $('uploadStatus').textContent = e.message; }
 }
 
 async function ensureCarouselSlot(slot) {
   let r = records.ads.find(x => String(x.placement || '') === `carousel-${slot}`);
   if (r) return r;
   const { data, error } = await sb.from('ads').insert({ name: `Carrusel ${slot}`, title: `Carrusel ${slot}`, placement: `carousel-${slot}`, active: false }).select().single();
-  if (error) {
-    alert(error.message);
-    return null;
-  }
+  if (error) { alert(error.message); return null; }
   records.ads.push(data);
   return data;
 }
@@ -206,3 +181,4 @@ async function saveCarouselSlot(slot) {
   let url = r.image_url || '';
   if (f) {
     const path = `carousel/slot-${slot}/${crypto.randomUUID()}-${f.name.replace(/[^a-zA-Z0-9._-]/g, '-')}`;
+    const { error } = await sb.storage.from('rmg-media').upload(path, f, { upsert: false });
