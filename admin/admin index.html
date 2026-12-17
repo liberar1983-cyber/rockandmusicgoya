@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — ROCK & MUSIC GOYA</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="loginScreen" class="screen">
+  <div class="login-card">
+    <div class="brand">ROCK & MUSIC GOYA</div>
+    <div class="eyebrow">EMISORA DIGITAL · ADMIN</div>
+    <h1>Panel de administración</h1>
+    <p>Acceso privado para administrar publicidad, carrusel y contenido.</p>
+    <form id="loginForm">
+      <label>Correo electrónico<input id="loginEmail" type="email" required autocomplete="email"></label>
+      <label>Contraseña<input id="loginPassword" type="password" required autocomplete="current-password"></label>
+      <button class="primary" type="submit">INGRESAR</button>
+      <div id="loginMsg" class="message"></div>
+    </form>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header class="topbar">
+    <div><strong>ROCK & MUSIC GOYA</strong><span>ADMINISTRACIÓN</span></div>
+    <button id="logoutBtn" class="ghost">Cerrar sesión</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="nav active" data-section="dashboard">Inicio</button>
+      <button class="nav" data-section="news">Noticias</button>
+      <button class="nav" data-section="ads">Publicidad / Chivos</button>
+      <button class="nav" data-section="carousel">Carrusel · 5 imágenes</button>
+      <button class="nav" data-section="images">Imágenes</button>
+    </aside>
+    <main class="content">
+      <section id="dashboard" class="section active">
+        <h1>Administración</h1>
+        <p class="muted">Gestioná publicidad y carrusel sin modificar Noticias.</p>
+      </section>
+
+      <section id="news" class="section">
+        <div class="section-head">
+          <div>
+            <h1>Noticias</h1>
+            <p>Subí, editá, publicá o eliminá noticias.</p>
+          </div>
+          <button class="primary" onclick="openEditor('news')">+ NUEVA NOTICIA</button>
+        </div>
+        <div id="newsList" class="list"></div>
+      </section>
+
+      <section id="ads" class="section">
+        <div class="section-head">
+          <div><h1>Publicidad / Chivos / Aliados</h1><p>Banner, logo, texto, fechas y enlace.</p></div>
+          <button class="primary" onclick="openAdEditor()">+ NUEVO CHIVO</button>
+        </div>
+        <div id="adsList" class="list"></div>
+      </section>
+
+      <section id="carousel" class="section">
+        <div class="section-head">
+          <div><h1>Carrusel · 5 imágenes</h1><p>Cada posición se administra por separado.</p></div>
+        </div>
+        <div id="carouselList" class="carousel-admin"></div>
+      </section>
+
+      <section id="images" class="section">
+        <div class="section-head">
+          <div><h1>Imágenes</h1><p>Subí archivos al almacenamiento de Supabase.</p></div>
+        </div>
+        <label class="upload"><input id="imageInput" type="file" accept="image/*" multiple>Seleccionar imágenes</label>
+        <div id="imageList" class="image-grid"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog id="editor">
+<form method="dialog" id="editorForm" class="editor-card">
+  <div class="section-head"><h2 id="editorTitle">Nuevo chivo</h2><button class="close" value="cancel">×</button></div>
+  <input type="hidden" id="recordId">
+  <div id="fields"></div>
+  <div class="actions">
+    <button value="cancel" class="ghost">Cancelar</button>
+    <button id="saveBtn" value="default" class="primary">Guardar cambios</button>
+  </div>
+</form>
+</dialog>
+
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="admin.js"></script>
+</body>
+</html>

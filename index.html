@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <meta name="description" content="Rock & Music Goya — Emisora Digital desde Goya, Corrientes, Argentina." />
+  <title>Rock & Music Goya — Emisora Digital</title>
+  <link rel="icon" type="image/png" href="assets/logo-rock-and-music-goya.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20260822-01" />
+
+<style>
+.twitch-live-frame{position:relative;overflow:hidden;width:100%;max-width:100%;aspect-ratio:16/9;min-height:0;background:#080808;}
+.twitch-live-frame iframe{display:block;width:100%;height:100%;min-height:0;border:0;}
+@media (max-width:700px){.twitch-live-frame{width:100%;max-width:100%;min-height:0;aspect-ratio:16/9}.twitch-live-frame iframe{width:100%;height:100%;min-height:0;}}
+</style>
+
+<style>
+.rm-time-weather{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;}
+.rm-hero-time-weather{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,520px);margin-top:18px;}
+.rm-clock-card,.rm-weather-card{border:1px solid rgba(255,255,255,.12);padding:14px;background:rgba(255,255,255,.025);}
+.rm-clock-card strong{display:block;font-family:"DM Mono",monospace;font-size:clamp(28px,4vw,42px);line-height:1;margin:8px 0 5px;letter-spacing:-1px;}
+.rm-clock-card small,.rm-weather-card small{display:block;opacity:.65;font-size:11px;}
+.rm-weather-main{display:flex;align-items:center;gap:10px;margin:8px 0 3px;}
+.rm-weather-main span{font-size:28px;line-height:1;}
+.rm-weather-main strong{font-family:"DM Mono",monospace;font-size:30px;line-height:1;}
+#rm-weather-desc{font-weight:700;font-size:13px;margin-bottom:4px;}
+@media (max-width:700px){.rm-time-weather,.rm-hero-time-weather{grid-template-columns:1fr;}}
+.hero-cta-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:14px;align-items:stretch;margin-top:2px;}
+.hero-cta-row .hero-cta{min-width:0;}
+.hero-cta-row .rm-hero-time-weather{width:100%;margin-top:0;}
+.hero-cta-row .rm-clock-card,.hero-cta-row .rm-weather-card{min-width:0;}
+@media(max-width:1100px){.hero-cta-row{grid-template-columns:1fr;max-width:700px}.hero-cta-row .rm-hero-time-weather{max-width:none;}}
+@media(max-width:760px){.hero-cta-row{display:flex;flex-direction:column;gap:14px;width:100%;max-width:none}.hero-cta-row .hero-cta{grid-template-columns:1fr;width:100%;max-width:none}.hero-cta-row .rm-hero-time-weather{grid-template-columns:1fr 1fr;width:100%;margin:0}.hero-right{position:relative;right:auto;top:auto;width:100%;height:300px;opacity:.36;display:grid;place-items:center;margin-top:8px;pointer-events:none}.signal-disc{width:270px;height:270px;max-width:78vw;max-height:78vw}.tag-top{top:8%;right:8%;}.hero-inner{min-height:auto;}}
+@media(max-width:480px){.hero-cta-row .rm-hero-time-weather{grid-template-columns:1fr 1fr;gap:8px}.rm-clock-card,.rm-weather-card{padding:11px}.rm-clock-card strong{font-size:24px}.rm-weather-main strong{font-size:24px}.rm-weather-main span{font-size:22px}.rm-clock-card small,.rm-weather-card small{font-size:9px}.hero-right{height:240px;margin-top:2px}.signal-disc{width:220px;height:220px}.disc-core{width:110px;height:110px}.disc-core span{font-size:48px}.eq-bars{gap:4px}.eq-bars i{width:3px;}}
+</style>
+
+<style>
+/* Portada: carrusel visual */
+.rm-cover-carousel{position:relative;width:100%;margin-top:34px;overflow:hidden}
+.rm-carousel-viewport{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 2px 12px;cursor:grab}
+.rm-carousel-viewport::-webkit-scrollbar{display:none}
+.rm-carousel-track{display:flex;gap:12px;width:max-content}
+.rm-flyer{position:relative;display:flex;flex-direction:column;justify-content:flex-end;flex:0 0 clamp(180px,22vw,245px);height:310px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#111;color:#fff;text-decoration:none;scroll-snap-align:start}
+.rm-flyer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.rm-flyer::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.86));z-index:1}
+.rm-flyer:nth-child(2)::before{background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,205,0,.22) 40%,rgba(0,0,0,.96))}
+.rm-flyer:nth-child(3)::before{background:linear-gradient(145deg,rgba(255,205,0,.55),rgba(40,40,40,.2) 45%,rgba(0,0,0,.95))}
+.rm-flyer:nth-child(4)::before{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,205,0,.35) 42%,rgba(0,0,0,.96))}
+.rm-flyer:nth-child(5)::before{background:linear-gradient(145deg,rgba(255,205,0,.68),rgba(0,0,0,.2) 42%,rgba(0,0,0,.95))}
+
+.rm-flyer-content{position:relative;z-index:2;padding:18px}
+.rm-flyer small{display:block;font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.14em;opacity:.75;margin-bottom:7px}
+.rm-flyer strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:32px;line-height:.9;text-transform:uppercase}
+.rm-flyer span{display:block;margin-top:10px;font-size:11px;line-height:1.35;opacity:.82}
+.rm-carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:38px;height:38px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.72);color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer;font-size:22px}
+.rm-carousel-arrow.prev{left:10px}.rm-carousel-arrow.next{right:10px}
+.rm-carousel-dots{display:flex;justify-content:center;gap:7px;margin-top:4px}
+.rm-carousel-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer}
+.rm-carousel-dots button.active{background:#ffd000;transform:scale(1.35)}
+.rm-lightbox{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.rm-lightbox.open{display:flex}.rm-lightbox-card{position:relative;max-width:min(92vw,760px);max-height:88vh;width:100%;height:min(88vh,760px);display:flex;align-items:flex-end;background:#111;border:1px solid rgba(255,255,255,.18);overflow:hidden}
+.rm-lightbox-card::before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(255,205,0,.62),rgba(0,0,0,.1) 45%,rgba(0,0,0,.95))}
+.rm-lightbox-content{position:relative;z-index:2;padding:32px}.rm-lightbox-content strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(46px,8vw,86px);line-height:.88;text-transform:uppercase}.rm-lightbox-content p{max-width:560px;opacity:.82}.rm-lightbox-close{position:absolute;right:16px;top:12px;z-index:3;background:transparent;border:0;color:#fff;font-size:34px;cursor:pointer}
+.rm-signal-signature{text-align:center;padding:38px 20px 8px}.rm-signal-signature .line{display:flex;align-items:center;gap:12px;justify-content:center;color:#ffd000;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.12em}.rm-signal-signature .line::before,.rm-signal-signature .line::after{content:"";height:1px;background:rgba(255,208,0,.42);width:min(18vw,150px)}.rm-signal-signature strong{font-size:12px}.rm-socials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}.rm-socials a{width:40px;height:40px;border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;border-radius:50%;color:#fff;text-decoration:none;font-size:17px;transition:.2s}.rm-socials a:hover{background:#ffd000;color:#000;border-color:#ffd000}.rm-socials svg{width:19px;height:19px;fill:currentColor}
+.mwe-badge{font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.12em}.mega-button.gold,.mega-button.dark{background:#ffd000!important;color:#080808!important}.mega-button.gold span,.mega-button.dark span,.mega-button.gold b,.mega-button.dark b{color:#080808!important}.mega-button span{font-size:1.04em}.mega-button span small{font-size:.58em}
+.hero-right{display:none!important}
+@media(max-width:760px){.rm-cover-carousel{margin-top:22px}.rm-flyer{flex-basis:62vw;height:260px}.rm-carousel-track{gap:9px}.rm-carousel-arrow{width:34px;height:34px}.rm-carousel-viewport{padding-left:14vw;padding-right:14vw}.rm-lightbox{padding:12px}.rm-lightbox-card{height:76vh}.rm-signal-signature{padding-top:30px}.rm-signal-signature .line::before,.rm-signal-signature .line::after{width:10vw}}
+</style>
+<style id="rmg-news-layout-fix">
+/* ===== ROCK & MUSIC GOYA - NUEVO BLOQUE DE NOTICIAS ===== */
+
+.rmg-news-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(320px,0.9fr);
+  gap:24px;
+  align-items:start;
+}
+
+.rmg-news-portada{
+  min-width:0;
+}
+
+.rmg-news-right{
+  min-width:0;
+}
+
+.rmg-news-grid-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+
+.rmg-news-portada .news-card{
+  height:100%;
+}
+
+.rmg-news-portada .news-card img{
+  width:100%;
+  height:360px;
+  object-fit:cover;
+}
+
+.rmg-news-portada .news-card h2,
+.rmg-news-portada .news-card h3{
+  font-size:clamp(25px,3vw,42px);
+  line-height:1.05;
+}
+
+.rmg-news-right .news-card img{
+  width:100%;
+  height:145px;
+  object-fit:cover;
+}
+
+.rmg-news-previous-wrap{
+  margin-top:22px;
+}
+
+.rmg-news-previous{
+  width:100%;
+  min-height:52px;
+  padding:14px 18px;
+  border:1px solid currentColor;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  font-weight:700;
+  letter-spacing:.08em;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  transition:opacity .2s ease;
+}
+
+.rmg-news-previous:hover{
+  opacity:.72;
+}
+
+.rmg-news-previous-list{
+  margin-top:18px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+
+.rmg-news-previous-list[hidden]{
+  display:none;
+}
+
+/* En pantallas chicas vuelve a una sola columna */
+@media (max-width:900px){
+  .rmg-news-layout{
+    grid-template-columns:1fr;
+  }
+
+  .rmg-news-grid-list{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .rmg-news-portada .news-card img{
+    height:300px;
+  }
+}
+
+@media (max-width:600px){
+  .rmg-news-grid-list,
+  .rmg-news-previous-list{
+    grid-template-columns:1fr;
+  }
+
+  .rmg-news-portada .news-card img{
+    height:240px;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio">
+      <img src="assets/logo-rock-and-music-goya.png" alt="Rock & Music Goya — Emisora Digital" />
+    </a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="active" href="#inicio">Inicio</a>
+      <a href="#radio">Radio</a>
+      <a href="#vivo">En vivo</a>
+      <a href="#programacion">Programación</a>
+      <a href="#noticias">Noticias</a>
+    </nav>
+
+    <a class="top-live" href="#radio"><span class="live-pulse"></span><span>Escuchar ahora</span><b>↗</b></a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-orbit orbit-a"></div>
+      <div class="hero-orbit orbit-b"></div>
+      <div class="hero-orbit orbit-c"></div>
+      <div class="hero-cross cross-a"></div>
+      <div class="hero-cross cross-b"></div>
+      <div class="hero-glow"></div>
+
+      <div class="hero-inner">
+        <div class="hero-left">
+          <div class="micro-meta"><span class="live-pulse"></span> SEÑAL DIGITAL <i></i> GOYA · CORRIENTES</div>
+          <div class="hero-kicker">RADIO / MÚSICA / IDENTIDAD</div>
+          <h1>SONIDO<br><em>QUE TE</em><br>ATRAPA<span>.</span></h1>
+          <p class="hero-text">Una nueva forma de vivir la radio: música, energía y contenido desde Goya para donde estés.</p>
+
+          <div class="hero-cta-row">
+            <div class="hero-cta">
+              <a class="mega-button gold" href="#radio">
+                <span class="button-symbol">▶</span>
+                <span><small>SEÑAL ONLINE</small>ESCUCHAR RADIO</span>
+                <b>↗</b>
+              </a>
+              <a class="mega-button dark" href="#vivo">
+                <span class="button-symbol ring">●</span>
+                <span><small>TRANSMISIÓN AUDIOVISUAL</small>VER EN VIVO</span>
+                <b>↗</b>
+              </a>
+            </div>
+            <div class="rm-hero-time-weather" aria-label="Hora y clima de Goya">
+              <div class="rm-clock-card">
+                <span class="section-index">GOYA · HORA LOCAL</span>
+                <strong id="rm-live-clock">--:--:--</strong>
+                <small id="rm-live-date">Cargando fecha…</small>
+              </div>
+              <div class="rm-weather-card">
+                <span class="section-index">CLIMA AHORA</span>
+                <div class="rm-weather-main"><span id="rm-weather-icon" aria-hidden="true">☁️</span><strong id="rm-weather-temp">--°</strong></div>
+                <div id="rm-weather-desc">Actualizando…</div>
+                <small id="rm-weather-extra">Goya, Corrientes</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-foot">
+            <span>24 / 7 ONLINE</span><i></i><span>ROCK · POP · CLÁSICOS · NUEVO</span>
+          </div>
+        </div>
+
+                <div class="rm-cover-carousel" aria-label="Contenido destacado de Rock &amp; Music Goya">
+  <button class="rm-carousel-arrow prev" type="button" aria-label="Anterior">&#8592;</button>
+
+  <div id="rm-carousel-viewport" class="rm-carousel-viewport">
+    <div class="rm-carousel-track"></div>
+  </div>
+
+  <button class="rm-carousel-arrow next" type="button" aria-label="Siguiente">&#8594;</button>
+
+  <div class="rm-carousel-dots" aria-label="Seleccionar flyer"></div>
+</div>
+<div class="hero-marquee"><div>GOYA · CORRIENTES <span>✦</span> ROCK &amp; MUSIC GOYA <span>✦</span> EMISORA DIGITAL <span>✦</span> M.W.E. MULTITASK DIGITAL <span>✦</span> GOYA · CORRIENTES <span>✦</span> ROCK &amp; MUSIC GOYA <span>✦</span> EMISORA DIGITAL <span>✦</span> M.W.E. MULTITASK DIGITAL <span>✦</span></div></div>
+      <a class="scroll-hint" href="#radio"><span>01</span><i></i><small>DESCUBRIR</small></a>
+    </section>
+
+    <section id="radio" class="radio section">
+      <div class="section-top">
+        <div><span class="section-index">01 / LIVE RADIO</span><h2>SUBÍ EL <em>VOLUMEN.</em></h2></div>
+        <p>La señal oficial integrada en la experiencia web.<br>Entrá y escuchá sin salir de la página.</p>
+      </div>
+
+      <div class="radio-stage">
+        <div class="radio-shell">
+          <div class="shell-head">
+            <div class="radio-branding">
+              <div class="radio-title">ROCK &amp; MUSIC GOYA</div>
+              <div class="radio-subtitle"><span class="live-dot"></span><b>EN VIVO</b><span class="branding-divider"></span><small>EMISORA DIGITAL</small></div>
+            </div>
+            <div class="shell-code">RM / GOYA / ONLINE</div>
+          </div>
+          <div class="player-wrap">
+            <div class="player-side">
+              <span class="side-label">ESTÁS ESCUCHANDO</span>
+              <strong>ON AIR</strong>
+              <div class="mini-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="caster-player" aria-label="Reproductor oficial de Rock & Music Goya">
+              <div class="cstrEmbed" data-type="newStreamPlayer" data-publicToken="d1fa40a2-a56d-43e0-b32d-c4419cc3a7b8" data-theme="light" data-color="080808" data-channelId="" data-rendered="false">
+                <a href="https://www.caster.fm">Shoutcast Hosting</a>
+                <a href="https://www.caster.fm">Stream Hosting</a>
+                <a href="https://www.caster.fm">Radio Server Hosting</a>
+              </div>
+            </div>
+          </div>
+          <div class="shell-bottom"><span>ROCK &amp; MUSIC GOYA</span><span>GOYA, CORRIENTES · ARGENTINA</span><span>ONLINE 24/7</span></div>
+        </div>
+
+        <aside class="radio-side-card">
+          <span class="section-index">THE SOUND</span>
+          <div class="big-number">01</div>
+          <h3>Tu radio.<br><em>Sin fronteras.</em></h3>
+          <p>Una señal pensada para acompañarte en cualquier dispositivo, con la identidad de Goya como punto de partida.</p>
+          <div class="side-stats"><div><b>01</b><span>Audio online</span></div><div><b>02</b><span>Señal integrada</span></div><div><b>03</b><span>Experiencia móvil</span></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="vivo" class="live section dark-section">
+      <div class="section-top">
+        <div><span class="section-index">02 / VISUAL LIVE</span><h2>MIRÁ LO QUE<br><em>PASA EN VIVO.</em></h2></div>
+        <div class="live-badge"><span></span> <span class="mwe-badge">M.W.E. / MULTITASK DIGITAL</span></div>
+      </div>
+
+      <div class="live-grid">
+        <div class="video-frame twitch-live-frame" aria-label="Transmisión en vivo de Rock &amp; Music Goya">
+          <iframe id="twitch-player"
+            title="Rock &amp; Music Goya — EN VIVO"
+            allow="autoplay; fullscreen"
+            allowfullscreen
+            loading="lazy"></iframe>
+        </div>
+        <div class="live-info">
+          <span class="section-index">COMUNIDAD EN VIVO</span>
+          <h3>💬 Comentá<br><em>en vivo.</em></h3>
+          <p>¿Estás escuchando Rock &amp; Music Goya? Entrá al chat de Twitch y participá con nosotros.</p>
+          <a class="outline-link" href="https://www.twitch.tv/rockandmusicdigital" target="_blank" rel="noopener noreferrer">ABRIR CHAT <span>↗</span></a>
+          <div class="live-info-divider"></div>
+          <span class="section-index">SOBRE LA RADIO</span>
+          <h4>ROCK &amp; MUSIC GOYA</h4>
+          <p>La radio de Goya y la región.</p>
+          <div class="pipeline"><span>🎙️ MÚSICA</span><span>📰 NOTICIAS</span><strong>📺 EN VIVO</strong></div>
+          <div class="live-info-divider"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programacion" class="program section">
+      <div class="section-top compact"><div><span class="section-index">03 / PROGRAMACIÓN</span><h2>LO QUE <em>SUENA.</em></h2></div><a class="small-link" href="#contacto">Ver programación completa ↗</a></div>
+      <div class="program-grid">
+        <article class="program-card featured"><span class="card-num">A / 01</span><div class="program-time">AHORA</div><h3>ROCK<br><em>&amp; MUSIC</em></h3><p>La señal continua de la emisora digital.</p><div class="card-line"></div><small>ON AIR <span>●</span></small></article>
+        <article class="program-card"><span class="card-num">B / 02</span><div class="program-time">PRÓXIMAMENTE</div><h3>PROGRAMAS<br><em>EN VIVO</em></h3><p>Espacio para tus próximos ciclos y contenidos.</p><div class="card-line"></div><small>HORARIOS <span>→</span></small></article>
+        <article class="program-card"><span class="card-num">C / 03</span><div class="program-time">ESPECIALES</div><h3>SESIONES<br><em>Y EVENTOS</em></h3><p>Una sección preparada para especiales, entrevistas y transmisiones.</p><div class="card-line"></div><small>DESCUBRIR <span>→</span></small></article>
+      </div>
+    </section>
+
+    <section id="noticias" class="news section dark-section">
+      <div class="section-top compact"><div><span class="section-index">04 / NEWSROOM</span><h2>GOYA EN <em>FRECUENCIA.</em></h2></div><span class="edition">R&amp;M / EDICIÓN DIGITAL</span></div>
+      <div class="news-grid">
+        <article class="news-main"><div class="news-image"><span>NOTICIAS</span><strong>PRÓXIMAMENTE</strong></div><div class="news-body"><span class="section-index">01 / PORTADA</span><h3>Información, música y actualidad desde Goya.</h3><p>El espacio editorial de Rock &amp; Music Goya para noticias, cultura, comunidad y novedades de la emisora.</p><a href="#contacto">Abrir newsroom ↗</a></div></article>
+        <div class="news-list"><article><span>02</span><div><small>GOYA / ACTUALIDAD</small><h4>Noticias locales y contenido propio.</h4></div><b>↗</b></article><article><span>03</span><div><small>MÚSICA / ESCENA</small><h4>Artistas, lanzamientos y entrevistas.</h4></div><b>↗</b></article><article><span>04</span><div><small>R&amp;M / COMUNIDAD</small><h4>Lo que pasa alrededor de la radio.</h4></div><b>↗</b></article></div>
+      </div>
+    </section>
+
+    <div class="rm-signal-signature" aria-label="Identidad de transmisión">
+      <div class="line"><span>⚡</span><strong>R&amp;M LIVE SIGNAL</strong></div>
+    </div>
+
+    <section id="contacto" class="contact section">
+      <div class="contact-orbit"></div>
+      <div class="contact-inner"><span class="section-index">05 / CONNECT</span><h2>ESTAMOS<br><em>AL AIRE.</em></h2><p>Seguinos, escribinos y sé parte de la nueva experiencia digital de Rock &amp; Music Goya.</p><div class="direct-grid"><a href="#radio"><small>01</small><strong>ESCUCHAR RADIO</strong><span>↗</span></a><a href="#vivo"><small>02</small><strong>VER EN VIVO</strong><span>↗</span></a><a href="#programacion"><small>03</small><strong>PROGRAMACIÓN</strong><span>↗</span></a><a href="#noticias"><small>04</small><strong>NOTICIAS</strong><span>↗</span></a></div></div>
+    </section>
+  </main>
+
+  <div class="rm-lightbox" id="rm-lightbox" role="dialog" aria-modal="true" aria-label="Flyer ampliado">
+    <div class="rm-lightbox-card"><button class="rm-lightbox-close" type="button" aria-label="Cerrar">×</button><div class="rm-lightbox-content"><small class="section-index">ROCK &amp; MUSIC GOYA</small><strong id="rm-lightbox-title">Contenido destacado</strong><p id="rm-lightbox-text"></p></div></div>
+  </div>
+
+  <div class="quick-dock" aria-label="Accesos rápidos">
+    <a href="#radio"><span class="dock-dot"></span><b>RADIO</b></a>
+    <a href="#vivo"><b>LIVE</b></a>
+    <a href="#programacion"><b>PROGRAMACIÓN</b></a>
+    <a href="#noticias"><b>NOTICIAS</b></a>
+  </div>
+
+  <footer class="footer"><div><span>ROCK &amp; MUSIC GOYA</span><small>EMISORA DIGITAL</small></div><div>GOYA · CORRIENTES · ARGENTINA</div><div class="rm-socials" aria-label="Redes sociales"><a href="https://www.facebook.com/rockandmusicgoya" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><a href="https://www.instagram.com/rockandmusicgoya/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a><a href="https://www.twitch.tv/rockandmusicdigital" target="_blank" rel="noopener noreferrer" aria-label="Twitch">⌁</a><a href="https://www.youtube.com/@rockandmusicgoya" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a><a href="https://wa.me/?text=Hola%20Rock%20%26%20Music%20Goya" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">✆</a></div><div>© <span id="year"></span></div></footer>
+
+  <script>
+(function(){
+  var iframe=document.getElementById('twitch-player');
+  if(iframe){
+    var host=window.location.hostname;
+    if(host){
+      iframe.src='https://player.twitch.tv/?channel=rockandmusicdigital&parent='+encodeURIComponent(host)+'&autoplay=false&muted=false';
+    }
+  }
+})();
+</script>
+
+<script>
+(function(){
+  const clockEl=document.getElementById('rm-live-clock');
+  const dateEl=document.getElementById('rm-live-date');
+  const tempEl=document.getElementById('rm-weather-temp');
+  const iconEl=document.getElementById('rm-weather-icon');
+  const descEl=document.getElementById('rm-weather-desc');
+  const extraEl=document.getElementById('rm-weather-extra');
+  const locale='es-AR';
+  function updateClock(){
+    const now=new Date();
+    clockEl.textContent=new Intl.DateTimeFormat(locale,{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'America/Argentina/Buenos_Aires'}).format(now);
+    dateEl.textContent=new Intl.DateTimeFormat(locale,{weekday:'long',day:'2-digit',month:'long',year:'numeric',timeZone:'America/Argentina/Buenos_Aires'}).format(now);
+  }
+  updateClock(); setInterval(updateClock,1000);
+  const weatherLabels={0:['☀️','Despejado'],1:['🌤️','Mayormente despejado'],2:['⛅','Parcialmente nublado'],3:['☁️','Nublado'],45:['🌫️','Niebla'],48:['🌫️','Niebla con escarcha'],51:['🌦️','Llovizna leve'],53:['🌦️','Llovizna'],55:['🌧️','Llovizna intensa'],61:['🌦️','Lluvia leve'],63:['🌧️','Lluvia'],65:['🌧️','Lluvia intensa'],71:['🌨️','Nieve leve'],73:['🌨️','Nieve'],75:['❄️','Nieve intensa'],80:['🌦️','Chaparrones leves'],81:['🌧️','Chaparrones'],82:['⛈️','Chaparrones intensos'],95:['⛈️','Tormenta'],96:['⛈️','Tormenta con granizo'],99:['⛈️','Tormenta con granizo']};
+  async function updateWeather(){
+    try{
+      const url='https://api.open-meteo.com/v1/forecast?latitude=-29.1400&longitude=-59.2600&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m&timezone=America%2FArgentina%2FBuenos_Aires';
+      const r=await fetch(url,{cache:'no-store'}); if(!r.ok) throw new Error('weather');
+      const d=await r.json(), c=d.current, meta=weatherLabels[c.weather_code]||['🌡️','Condiciones actuales'];
+      iconEl.textContent=meta[0]; tempEl.textContent=Math.round(c.temperature_2m)+'°C'; descEl.textContent=meta[1];
+      extraEl.textContent='Goya, Corrientes · Humedad '+Math.round(c.relative_humidity_2m)+'% · Viento '+Math.round(c.wind_speed_10m)+' km/h';
+    }catch(e){descEl.textContent='Clima no disponible'; extraEl.textContent='Goya, Corrientes';}
+  }
+  updateWeather(); setInterval(updateWeather,10*60*1000);
+})();
+</script>
+<script src="https://cdn.cloud.caster.fm//widgets/embed.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-public.js"></script>
+  <script src="carousel-public.js?v=20260822-01"></script>
+  <script src="script.js"></script>
+
+<script>
+(function(){
+  async function cargarCarrusel(){
+    try{
+      const sb=window.RMG_SUPABASE;
+      if(!sb) return;
+
+      const {data,error}=await sb
+        .from("ads")
+        .select("*")
+        .eq("active",true)
+        .like("placement","carousel-%")
+        .order("placement",{ascending:true});
+
+      if(error || !data || !data.length) return;
+
+      const viewport=document.getElementById("rm-carousel-viewport");
+      const track=viewport?.querySelector(".rm-carousel-track");
+      const prev=document.querySelector(".rm-carousel-arrow.prev");
+      const next=document.querySelector(".rm-carousel-arrow.next");
+      const dotsWrap=document.querySelector(".rm-carousel-dots");
+
+      if(!viewport || !track || !dotsWrap) return;
+
+      track.innerHTML=data.map((a,i)=>`
+        <a class="rm-flyer"
+           href="${a.link || "#"}"
+           data-lightbox-title="${String(a.title||a.name||"").replace(/"/g,"&quot;")}"
+           data-lightbox-text="${String(a.text||"").replace(/"/g,"&quot;")}">
+          <img src="${a.image_url}" alt="${a.title||a.name||"Contenido destacado"}">
+          <div class="rm-flyer-content">
+            <small>${String(a.placement||"").replace("carousel-","")} / DESTACADO</small>
+            <strong>${a.title||a.name||""}</strong>
+            ${a.text ? `<span>${a.text}</span>` : ""}
+          </div>
+        </a>
+      `).join("");
+
+      const cards=[...track.querySelectorAll(".rm-flyer")];
+      let index=0;
+
+      dotsWrap.innerHTML="";
+      cards.forEach((_,i)=>{
+        const b=document.createElement("button");
+        b.type="button";
+        b.setAttribute("aria-label","Ir al flyer "+(i+1));
+        b.onclick=()=>go(i);
+        dotsWrap.appendChild(b);
+      });
+
+      function step(){
+        return cards[0].getBoundingClientRect().width +
+          (parseFloat(getComputedStyle(track).gap)||0);
+      }
+
+      function go(i){
+        index=Math.max(0,Math.min(cards.length-1,i));
+        viewport.scrollTo({
+          left:index*step(),
+          behavior:"smooth"
+        });
+        dotsWrap.querySelectorAll("button").forEach((b,j)=>{
+          b.classList.toggle("active",j===index);
+        });
+        if(prev) prev.style.visibility=index>0?"visible":"hidden";
+        if(next) next.style.visibility=index<cards.length-1?"visible":"hidden";
+      }
+
+      if(prev) prev.onclick=()=>go(index-1);
+      if(next) next.onclick=()=>go(index+1);
+
+      go(0);
+    }catch(e){
+      console.warn("Carrusel:",e);
+    }
+  }
+
+  setTimeout(cargarCarrusel,1000);
+})();
+</script>
+
+<style>
+/* CARRUSEL VERTICAL */
+.rm-carousel-track{
+  align-items:stretch !important;
+}
+
+.rm-flyer{
+  flex:0 0 245px !important;
+  width:245px !important;
+  height:435px !important;
+  aspect-ratio:9/16 !important;
+  overflow:hidden !important;
+}
+
+.rm-flyer img{
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+}
+
+@media(max-width:760px){
+  .rm-flyer{
+    flex-basis:62vw !important;
+    width:62vw !important;
+    height:390px !important;
+  }
+}
+</style>
+</body>
+</html>
+
+
+
