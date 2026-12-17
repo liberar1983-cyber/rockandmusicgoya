@@ -105,7 +105,6 @@ function fields(type, r = {}) {
   <label>Vencimiento<input id="f_end_date" type="date" value="${esc(r.end_date || '')}"></label>
   <label>Estado<select id="f_active"><option value="true" ${r.active ? 'selected' : ''}>Activo</option><option value="false" ${!r.active ? 'selected' : ''}>Inactivo</option></select></label>`;
 }
-
 let current = { type: null, id: null };
 window.openEditor = async (type, id = null) => {
   current = { type, id };
@@ -182,35 +181,37 @@ async function saveCarouselSlot(slot) {
   if (f) {
     const path = `carousel/slot-${slot}/${crypto.randomUUID()}-${f.name.replace(/[^a-zA-Z0-9._-]/g, '-')}`;
     const { error } = await sb.storage.from('rmg-media').upload(path, f, { upsert: false });
-f (error) return alert(error.message);
-url = sb.storage.from('rmg-media').getPublicUrl(path).data.publicUrl;
+    if (error) return alert(error.message);
+    url = sb.storage.from('rmg-media').getPublicUrl(path).data.publicUrl;
+  }
+  const vals = {
+    title: $(`slotTitle${slot}`).value || `Carrusel ${slot}`,
+    description: $(`slotText${slot}`).value || '',
+    link: $(`slotLink${slot}`).value || '',
+    image_url: url,
+    placement: `carousel-${slot}`,
+    active: !!url,
+    updated_at: new Date().toISOString()
+  };
+  const { error } = await sb.from('ads').update(vals).eq('id', r.id);
+  if (error) return alert(error.message);
+  await loadAll();
+  alert(`Posición ${slot} guardada.`);
 }
-const vals = {
-title: $(slotTitle${slot}).value || Carrusel ${slot},
-description: $(slotText${slot}).value || '',
-link: $(slotLink${slot}).value || '',
-image_url: url,
-placement: carousel-${slot},
-active: !!url,
-updated_at: new Date().toISOString()
-};
-const { error } = await sb.from('ads').update(vals).eq('id', r.id);
-if (error) return alert(error.message);
-await loadAll();
-alert(Posición ${slot} guardada.);
-}
+
 if ($('imageInput')) {
-$('imageInput').onchange = async e => {
-for (const f of e.target.files) {
-const path = ${crypto.randomUUID()}-${f.name.replace(/[^a-zA-Z0-9._-]/g, '-')};
-const { error } = await sb.storage.from('rmg-media').upload(path, f);
-if (error) { alert(error.message); continue; }
-const { data } = sb.storage.from('rmg-media').getPublicUrl(path);
-const d = document.createElement('div');
-d.className = 'image-card';
-d.innerHTML = <img src="${data.publicUrl}" alt=""><div>${esc(f.name)}<br><small>${data.publicUrl}</small></div>;
-$('imageList').prepend(d);
+  $('imageInput').onchange = async e => {
+    for (const f of e.target.files) {
+      const path = `${crypto.randomUUID()}-${f.name.replace(/[^a-zA-Z0-9._-]/g, '-')}`;
+      const { error } = await sb.storage.from('rmg-media').upload(path, f);
+      if (error) { alert(error.message); continue; }
+      const { data } = sb.storage.from('rmg-media').getPublicUrl(path);
+      const d = document.createElement('div');
+      d.className = 'image-card';
+      d.innerHTML = `<img src="${data.publicUrl}" alt=""><div>${esc(f.name)}<br><small>${data.publicUrl}</small></div>`;
+      $('imageList').prepend(d);
+    }
+  };
 }
-};
-}
+
 boot();
