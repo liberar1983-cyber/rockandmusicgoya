@@ -63,7 +63,7 @@ function render(t) {
   if (!el) return;
   if (!records[t].length) { el.innerHTML = '<div class="notice">Todavía no hay registros.</div>'; return; }
   el.innerHTML = records[t].map(r => {
-    const title = r.title || r.name || r.description || r.advertiser || 'Sin título';
+    const title = r.title || r.name || r.text || r.description || r.advertiser || 'Sin título';
     const status = r.published === true ? 'Publicado' : r.active === true ? 'Activo' : 'Borrador / Inactivo';
     return `<div class="row"><div><h3>${esc(title)}</h3><div class="muted">${status}</div></div><div class="row-actions"><button class="ghost" onclick="editRecord('${t}','${r.id}')">Editar</button><button class="ghost" onclick="deleteRecord('${t}','${r.id}')">Eliminar</button></div></div>`;
   }).join('');
@@ -92,7 +92,7 @@ function fields(type, r = {}) {
   }
   return `<label>Nombre del anunciante<input id="f_name" value="${esc(r.name)}" required></label>
   <label>Título<input id="f_title" value="${esc(r.title)}"></label>
-  <label>Texto del chivo<textarea id="f_description">${esc(r.description)}</textarea></label>
+  <label>Texto del chivo<textarea id="f_text">${esc(r.text || r.description || '')}</textarea></label>
   <label>Logo / Foto URL<input id="f_logo_url" type="url" value="${esc(r.logo_url)}"></label>
   <div class="upload-line"><input id="logoFile" type="file" accept="image/*"><button type="button" class="ghost" onclick="uploadAdImage('logo')">SUBIR LOGO / FOTO</button></div>
   <label>Banner URL<input id="f_image_url" type="url" value="${esc(r.image_url)}"></label>
@@ -124,6 +124,7 @@ $('editorForm').addEventListener('submit', async e => {
     if (i.tagName === 'SELECT') v = v === 'true';
     vals[i.id.slice(2)] = v;
   });
+  if (current.type === 'ads' && 'text' in vals) vals.description = vals.text;
   vals.updated_at = new Date().toISOString();
   let q = current.id ? sb.from(current.type).update(vals).eq('id', current.id) : sb.from(current.type).insert(vals);
   const { error } = await q;
@@ -168,7 +169,7 @@ async function renderCarousel() {
     const n = i + 1, r = records.ads.find(x => String(x.placement || '') === `carousel-${n}`);
     return `<div class="carousel-slot"><b>POSICIÓN ${n}</b>${r?.image_url ? `<img class="slot-preview" src="${esc(r.image_url)}" alt="">` : '<div class="slot-empty">SIN IMAGEN</div>'}
     <label>Imagen<input id="slotFile${n}" type="file" accept="image/*"></label><input id="slotTitle${n}" value="${esc(r?.title || '')}" placeholder="Título del flyer">
-    <textarea id="slotText${n}" placeholder="Descripción">${esc(r?.description || '')}</textarea><input id="slotLink${n}" value="${esc(r?.link || '')}" placeholder="Enlace opcional">
+    <textarea id="slotText${n}" placeholder="Descripción">${esc(r?.text || r?.description || '')}</textarea><input id="slotLink${n}" value="${esc(r?.link || '')}" placeholder="Enlace opcional">
     <div class="slot-actions"><button type="button" class="primary" onclick="saveCarouselSlot(${n})">SUBIR / GUARDAR</button></div></div>`;
   }).join('');
 }
@@ -184,9 +185,11 @@ async function saveCarouselSlot(slot) {
     if (error) return alert(error.message);
     url = sb.storage.from('rmg-media').getPublicUrl(path).data.publicUrl;
   }
+  const txt = $(`slotText${slot}`).value || '';
   const vals = {
     title: $(`slotTitle${slot}`).value || `Carrusel ${slot}`,
-    description: $(`slotText${slot}`).value || '',
+    text: txt,
+    description: txt,
     link: $(`slotLink${slot}`).value || '',
     image_url: url,
     placement: `carousel-${slot}`,
