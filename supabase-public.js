@@ -8,7 +8,7 @@
   if(!ready()) return;
 
   const s=document.createElement("script");
-  s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+  s.src="https://jsdelivr.net";
   s.onload=async function(){
     const sb=window.supabase.createClient(
       window.SUPABASE_CONFIG.url,
@@ -17,7 +17,6 @@
     window.RMG_SUPABASE=sb;
 
     try{
-      // NOTICIAS: mismas columnas que utiliza /admin.
       const {data:news,error:newsError}=await sb
         .from("news")
         .select("*")
@@ -38,7 +37,7 @@
         };
         const excerpt = (value, max=150) => {
           const text = String(value||"").replace(/\s+/g," ").trim();
-          return text.length > max ? text.slice(0,max).trim()+"â€¦" : text;
+          return text.length > max ? text.slice(0,max).trim()+"…" : text;
         };
         const card = (n, i, featured=false) => {
           const image = n.image_url ? `<img src="${safeUrl(n.image_url)}" alt="${esc(n.title||"Noticia")}">` : `<div class="rmg-news-placeholder">R&M</div>`;
@@ -51,10 +50,10 @@
                 ${featured?`<strong>${esc(n.title||"")}</strong>`:""}
               </div>
               <div class="${featured?"news-body":"rmg-news-card-body"}">
-                <span class="section-index">${date ? esc(date) : ""}${featured ? " Â· PORTADA" : ""}</span>
+                <span class="section-index">${date ? esc(date) : ""}${featured ? " · PORTADA" : ""}</span>
                 <h3>${esc(n.title||"")}</h3>
                 <p>${esc(excerpt(n.content, featured?260:120))}</p>
-                <button type="button" class="rmg-read-news">Leer noticia <span>â†’</span></button>
+                <button type="button" class="rmg-read-news">Leer noticia <span>→</span></button>
               </div>
             </article>`;
         };
@@ -66,24 +65,12 @@
         const renderNoticias = () => {
           grid.innerHTML = `
             ${portada ? card(portada,0,true) : ""}
-
-            ${ultimas3.length ? `
-              <div class="news-list rmg-news-grid-list">
-                ${ultimas3.map((n,i)=>card(n,i+1,false)).join("")}
-              </div>
-            ` : ""}
-
+            ${ultimas3.length ? `<div class="news-list rmg-news-grid-list">${ultimas3.map((n,i)=>card(n,i+1,false)).join("")}</div>` : ""}
             ${anteriores.length ? `
               <div class="rmg-news-previous-wrap">
-                <button type="button" class="rmg-news-previous-toggle">
-                  PUBLICACIONES ANTERIORES <span>+</span>
-                </button>
-
-                <div class="rmg-news-previous-list" hidden>
-                  ${anteriores.map((n,i)=>card(n,i+4,false)).join("")}
-                </div>
-              </div>
-            ` : ""}
+                <button type="button" class="rmg-news-previous-toggle">PUBLICACIONES ANTERIORES <span>+</span></button>
+                <div class="rmg-news-previous-list" hidden>${anteriores.map((n,i)=>card(n,i+4,false)).join("")}</div>
+              </div>` : ""}
           `;
         };
 
@@ -92,11 +79,9 @@
         grid.querySelector(".rmg-news-previous-toggle")?.addEventListener("click", e => {
           const button = e.currentTarget;
           const list = grid.querySelector(".rmg-news-previous-list");
-
           if(!list) return;
-
           list.hidden = !list.hidden;
-          button.querySelector("span").textContent = list.hidden ? "+" : "âˆ’";
+          button.querySelector("span").textContent = list.hidden ? "+" : "−";
         });
 
         if(!document.getElementById("rmg-news-modal")){
@@ -107,15 +92,15 @@
           modal.innerHTML=`
             <div class="rmg-news-backdrop" data-news-close></div>
             <article class="rmg-news-dialog" role="dialog" aria-modal="true" aria-labelledby="rmg-news-modal-title">
-              <button type="button" class="rmg-news-close" data-news-close aria-label="Cerrar">Ã—</button>
+              <button type="button" class="rmg-news-close" data-news-close aria-label="Cerrar">×</button>
               <div id="rmg-news-modal-image" class="rmg-news-modal-image"></div>
               <div class="rmg-news-modal-content">
                 <span id="rmg-news-modal-meta" class="section-index"></span>
                 <h2 id="rmg-news-modal-title"></h2>
                 <p id="rmg-news-modal-text"></p>
                 <div class="rmg-news-actions">
-                  <button type="button" id="rmg-news-share">Compartir noticia â†—</button>
-                  <a id="rmg-news-source" href="#" target="_blank" rel="noopener" hidden>Ver fuente â†—</a>
+                  <button type="button" id="rmg-news-share">Compartir noticia ↗</button>
+                  <a id="rmg-news-source" href="#" target="_blank" rel="noopener" hidden>Ver fuente ↗</a>
                 </div>
               </div>
             </article>`;
@@ -141,7 +126,6 @@
             }catch(_){}
           });
         }
-
         const openNews=(index)=>{
           const n=news[index];
           if(!n) return;
@@ -151,7 +135,7 @@
             ? `<img src="${safeUrl(n.image_url)}" alt="${esc(n.title||"Noticia")}">`
             : `<div class="rmg-news-placeholder">ROCK & MUSIC GOYA</div>`;
           document.getElementById("rmg-news-modal-meta").textContent=
-            `${n.category||"NOTICIAS"}${dateFmt(n.date)?" Â· "+dateFmt(n.date):""}`;
+            `${n.category||"NOTICIAS"}${dateFmt(n.date)?" · "+dateFmt(n.date):""}`;
           document.getElementById("rmg-news-modal-title").textContent=n.title||"";
           document.getElementById("rmg-news-modal-text").textContent=n.content||"";
           const source=document.getElementById("rmg-news-source");
@@ -170,7 +154,6 @@
         });
       }
 
-      // PROGRAMAS: mismas columnas que utiliza /admin.
       const {data:programs,error:programError}=await sb
         .from("programs")
         .select("*")
@@ -186,15 +169,14 @@
           <article class="program-card ${i===0?"featured":""}">
             ${p.image_url?`<img src="${safeUrl(p.image_url)}" alt="" style="width:100%;height:150px;object-fit:cover">`:""}
             <span class="card-num">${String.fromCharCode(65+i)} / ${String(i+1).padStart(2,"0")}</span>
-            <div class="program-time">${escapeHtml(p.days||"PROGRAMACIÃ“N")}${p.schedule?" Â· "+escapeHtml(p.schedule):""}</div>
+            <div class="program-time">${escapeHtml(p.days||"PROGRAMACIÓN")}${p.schedule?" · "+escapeHtml(p.schedule):""}</div>
             <h3>${escapeHtml(p.name||"")}</h3>
             <p>${escapeHtml(p.description||"")}</p>
             <div class="card-line"></div>
-            <small>${escapeHtml(p.host||"ROCK & MUSIC GOYA")} <span>â†’</span></small>
+            <small>${escapeHtml(p.host||"ROCK & MUSIC GOYA")} <span>→</span></small>
           </article>`).join("");
       }
 
-      // PUBLICIDAD / ALIADOS â€” presentaciÃ³n visual destacada.
       const {data:ads,error:adsError}=await sb
         .from("ads")
         .select("*")
@@ -216,7 +198,7 @@
             const overlay=a.image_url ? `<div class="rmg-ad-overlay"></div>` : "";
             const logo=a.logo_url ? `<img class="rmg-ad-logo" src="${safeUrl(a.logo_url)}" alt="">` : "";
             const button=a.link
-              ? `<a class="rmg-ad-button" href="${safeUrl(a.link)}" target="_blank" rel="noopener">${escapeHtml(a.button_text||"VER ALIADO")} <span>â†’</span></a>`
+              ? `<a class="rmg-ad-button" href="${safeUrl(a.link)}" target="_blank" rel="noopener">${escapeHtml(a.button_text||"VER ALIADO")} <span>→</span></a>`
               : "";
             const banner=(a.placement||"").toLowerCase().includes("banner");
             return `
@@ -235,8 +217,8 @@
           wrap.innerHTML=`
             <div class="rmg-ads-head">
               <div>
-                <span class="rmg-ads-kicker">05 / PUBLICIDAD Â· CHIVOS Â· ALIADOS</span>
-                <h2 class="rmg-ads-title">MARCAS QUE <em>ACOMPAÃ‘AN.</em></h2>
+                <span class="rmg-ads-kicker">05 / PUBLICIDAD · CHIVOS · ALIADOS</span>
+                <h2 class="rmg-ads-title">MARCAS QUE <em>ACOMPAÑAN.</em></h2>
                 <p class="rmg-ads-subtitle">Espacio comercial oficial de Rock & Music Goya.</p>
               </div>
             </div>
@@ -246,7 +228,7 @@
         }
       }
     }catch(e){
-      console.warn("RMG contenido dinÃ¡mico:",e);
+      console.warn("RMG contenido dinámico:",e);
     }
   };
   document.head.appendChild(s);
@@ -265,8 +247,3 @@
     return "#";
   }
 })();
-
-
-
-
-
