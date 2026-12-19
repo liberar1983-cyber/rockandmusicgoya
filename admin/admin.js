@@ -1,4 +1,4 @@
-let sb = null, records = { news: [], programs: [], ads: [] };
+let sb = null, records = { news: [], programs: [], ads: [], carousel: [] };
 const $ = id => document.getElementById(id),
   esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
@@ -49,9 +49,11 @@ async function loadAll() {
   for (const t of ['news', 'programs', 'ads']) {
     const { data, error } = await sb.from(t).select('*').order('created_at', { ascending: false });
     if (error) { console.error(error); continue; }
-    records[t] = data || [];
+    records[t] = t === 'ads' ? (data || []).filter(x => !String(x.placement || '').startsWith('carousel-')) : (data || []);
     if ($(t + 'List')) render(t);
   }
+  const { data: cData } = await sb.from('carousel_items').select('*').order('slot', { ascending: true });
+  records.carousel = cData || [];
   if ($('countNews')) $('countNews').textContent = records.news.length;
   if ($('countPrograms')) $('countPrograms').textContent = records.programs.length;
   if ($('countAds')) $('countAds').textContent = records.ads.length;
@@ -124,6 +126,7 @@ $('editorForm').addEventListener('submit', async e => {
     if (i.tagName === 'SELECT') v = v === 'true';
     vals[i.id.slice(2)] = v;
   });
+  if (current.type === 'news' && !vals.date) vals.date = new Date().toISOString().slice(0, 10);
   if (current.type === 'ads' && 'text' in vals) vals.description = vals.text;
   vals.updated_at = new Date().toISOString();
   let q = current.id ? sb.from(current.type).update(vals).eq('id', current.id) : sb.from(current.type).insert(vals);
@@ -154,11 +157,11 @@ async function uploadAdImage(kind) {
 }
 
 async function ensureCarouselSlot(slot) {
-  let r = records.ads.find(x => String(x.placement || '') === `carousel-${slot}`);
+  let r = records.carousel.find(x => Number(x.slot) === slot);
   if (r) return r;
-  const { data, error } = await sb.from('ads').insert({ name: `Carrusel ${slot}`, title: `Carrusel ${slot}`, placement: `carousel-${slot}`, active: false }).select().single();
+  const { data, error } = await sb.from('carousel_items').insert({ slot, title: `Carrusel ${slot}`, active: false }).select().single();
   if (error) { alert(error.message); return null; }
-  records.ads.push(data);
+  records.carousel.push(data);
   return data;
 }
 
@@ -166,10 +169,10 @@ async function renderCarousel() {
   const el = $('carouselList');
   if (!el) return;
   el.innerHTML = Array.from({ length: 5 }, (_, i) => {
-    const n = i + 1, r = records.ads.find(x => String(x.placement || '') === `carousel-${n}`);
+    const n = i + 1, r = records.carousel.find(x => Number(x.slot) === n);
     return `<div class="carousel-slot"><b>POSICIÓN ${n}</b>${r?.image_url ? `<img class="slot-preview" src="${esc(r.image_url)}" alt="">` : '<div class="slot-empty">SIN IMAGEN</div>'}
     <label>Imagen<input id="slotFile${n}" type="file" accept="image/*"></label><input id="slotTitle${n}" value="${esc(r?.title || '')}" placeholder="Título del flyer">
-    <textarea id="slotText${n}" placeholder="Descripción">${esc(r?.text || r?.description || '')}</textarea><input id="slotLink${n}" value="${esc(r?.link || '')}" placeholder="Enlace opcional">
+    <textarea id="slotText${n}" placeholder="Descripción">${esc(r?.description || '')}</textarea><input id="slotLink${n}" value="${esc(r?.link || '')}" placeholder="Enlace opcional">
     <div class="slot-actions"><button type="button" class="primary" onclick="saveCarouselSlot(${n})">SUBIR / GUARDAR</button></div></div>`;
   }).join('');
 }
@@ -185,18 +188,15 @@ async function saveCarouselSlot(slot) {
     if (error) return alert(error.message);
     url = sb.storage.from('rmg-media').getPublicUrl(path).data.publicUrl;
   }
-  const txt = $(`slotText${slot}`).value || '';
   const vals = {
+    slot,
     title: $(`slotTitle${slot}`).value || `Carrusel ${slot}`,
-    text: txt,
-    description: txt,
+    description: $(`slotText${slot}`).value || '',
     link: $(`slotLink${slot}`).value || '',
     image_url: url,
-    placement: `carousel-${slot}`,
-    active: !!url,
-    updated_at: new Date().toISOString()
+    active: !!url
   };
-  const { error } = await sb.from('ads').update(vals).eq('id', r.id);
+  const { error } = await sb.from('carousel_items').update(vals).eq('id', r.id);
   if (error) return alert(error.message);
   await loadAll();
   alert(`Posición ${slot} guardada.`);
