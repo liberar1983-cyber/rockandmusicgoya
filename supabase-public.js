@@ -31,9 +31,12 @@
         const esc = escapeHtml;
         const dateFmt = (value) => {
           if(!value) return "";
-          const d = new Date(value);
+          const raw = String(value).trim();
+          const m = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+          if(m) return `${m[3]}/${m[2]}/${m[1]}`;
+          const d = new Date(raw);
           if(Number.isNaN(d.getTime())) return "";
-          return new Intl.DateTimeFormat("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"}).format(d);
+          return new Intl.DateTimeFormat("es-AR",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"UTC"}).format(d);
         };
         const excerpt = (value, max=150) => {
           const text = String(value||"").replace(/\s+/g," ").trim();
@@ -235,7 +238,7 @@
 
   function escapeHtml(v){
     return String(v??"").replace(/[&<>"']/g,m=>({
-      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      "&":"&amp;","<":"&lt;",">":">",'"':"&quot;","'":"'"
     }[m]));
   }
 
