@@ -70,15 +70,15 @@ function render(t) {
     return `<div class="row"><div><h3>${esc(title)}</h3><div class="muted">${status}</div></div><div class="row-actions"><button class="ghost" onclick="editRecord('${t}','${r.id}')">Editar</button><button class="ghost" onclick="deleteRecord('${t}','${r.id}')">Eliminar</button></div></div>`;
   }).join('');
 }
-
 function fields(type, r = {}) {
-  if (type === 'news') {
+    if (type === 'news') {
     return `<label>Título<input id="f_title" value="${esc(r.title)}" required></label>
     <label>Texto<textarea id="f_content">${esc(r.content)}</textarea></label>
     <label>Fecha<input id="f_date" type="date" value="${esc(r.date || '')}"></label>
     <label>Categoría<input id="f_category" value="${esc(r.category)}"></label>
     <label>Imagen principal<input id="f_image_url" type="url" value="${esc(r.image_url)}"></label>
     <label>Enlace<input id="f_link" type="url" value="${esc(r.link)}"></label>
+    <label>Portada principal (Grande a la izquierda)<select id="f_featured"><option value="true" ${r.featured ? 'selected' : ''}>Sí · Fija en grande a la izquierda</option><option value="false" ${!r.featured ? 'selected' : ''}>No · Normal a la derecha</option></select></label>
     <label>Estado<select id="f_published"><option value="true" ${r.published ? 'selected' : ''}>Publicado</option><option value="false" ${!r.published ? 'selected' : ''}>Borrador</option></select></label>`;
   }
   if (type === 'programs') {
