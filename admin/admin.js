@@ -218,3 +218,53 @@ if ($('imageInput')) {
 }
 
 boot();
+// ===== BOTÓN SUBIR IMAGEN DESDE PC EN NOTICIAS =====
+(function () {
+  const fieldsBox = document.getElementById('fields');
+  if (!fieldsBox) return;
+
+  function addNewsUploadButton() {
+    if (typeof current === 'undefined' || current.type !== 'news') return;
+    if (document.getElementById('rmgNewsPickBtn')) return;
+
+    const urlInput = document.getElementById('f_image_url');
+    if (!urlInput) return;
+
+    const box = document.createElement('div');
+    box.style.cssText = 'display:flex;align-items:center;gap:10px;margin:6px 0 12px;flex-wrap:wrap;';
+    box.innerHTML = `
+      <input type="file" id="rmgNewsFile" accept="image/*" style="display:none">
+      <button type="button" id="rmgNewsPickBtn" class="ghost">Seleccionar foto de la PC</button>
+      <span id="rmgNewsFileMsg" style="font-size:12px;opacity:.8;"></span>
+    `;
+
+    urlInput.insertAdjacentElement('afterend', box);
+
+    const fileInput = box.querySelector('#rmgNewsFile');
+    const pickBtn = box.querySelector('#rmgNewsPickBtn');
+    const msg = box.querySelector('#rmgNewsFileMsg');
+
+    pickBtn.onclick = () => fileInput.click();
+
+    fileInput.onchange = async () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      try {
+        pickBtn.disabled = true;
+        msg.textContent = 'Subiendo foto...';
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '-');
+        const path = `news/${crypto.randomUUID()}-${safeName}`;
+        const { error } = await sb.storage.from('rmg-media').upload(path, file, { upsert: false });
+        if (error) throw error;
+        urlInput.value = sb.storage.from('rmg-media').getPublicUrl(path).data.publicUrl;
+        msg.textContent = 'Foto cargada. Tocá Guardar cambios.';
+      } catch (e) {
+        msg.textContent = 'Error: ' + (e.message || e);
+      } finally {
+        pickBtn.disabled = false;
+      }
+    };
+  }
+
+  new MutationObserver(addNewsUploadButton).observe(fieldsBox, { childList: true });
+})();
