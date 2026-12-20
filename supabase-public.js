@@ -47,16 +47,3 @@ document.head.appendChild(s);
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
 function safeUrl(v){try{const u=new URL(String(v),window.location.href);if(u.protocol==="http:"||u.protocol==="https:")return u.href;}catch(e){}return"#";}
 })();
-(function(){
-function styleCaster(){
-const box=document.querySelector(".caster-player");
-if(!box||box.dataset.rmgStyled==="1")return;
-box.dataset.rmgStyled="1";
-box.style.cssText="background:#0b0b0b;border:1px solid rgba(255,208,0,.35);border-radius:14px;padding:16px 18px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.45);";
-const top=document.createElement("div");
-top.style.cssText="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;color:#ffd000;";
-top.innerHTML='<span>\u25CF ROCK &amp; MUSIC GOYA \u00B7 SE\u00D1AL EN VIVO</span><span style="color:rgba(255,255,255,.65)">GOYA, CORRIENTES</span>';
-box.insertBefore(top,box.firstChild);
-}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",styleCaster);else styleCaster();
-})();
