@@ -48,31 +48,15 @@ function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;",
 function safeUrl(v){try{const u=new URL(String(v),window.location.href);if(u.protocol==="http:"||u.protocol==="https:")return u.href;}catch(e){}return"#";}
 })();
 (function(){
-function initRmgAudio(){
+function styleCaster(){
 const box=document.querySelector(".caster-player");
-if(!box||box.dataset.rmgOk==="1")return;
-box.dataset.rmgOk="1";
-const h1=["uk17freenew","listen2myradio","com"].join(".");
-const ip1=["95","154","197","82"].join(".");
-const urls=["https://"+h1+":23428/;","https://"+h1+"/23428/;","http://"+ip1+":23428/;","http://"+h1+":23428/;"];
-const st=document.createElement("style");
-st.textContent='.rmg-ab{background:#0b0b0b;border:1px solid rgba(255,208,0,.35);border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;width:100%}.rmg-pb{width:60px;height:60px;border-radius:50%;border:0;background:#ffd000;color:#080808;font-size:22px;font-weight:900;cursor:pointer;display:grid;place-items:center;flex-shrink:0}.rmg-am{flex:1;min-width:170px}.rmg-as{font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.12em;color:#ffd000}.rmg-at{font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:800;color:#fff;margin-top:3px}.rmg-sub{font-size:12px;color:rgba(255,255,255,.68)}.rmg-vw{display:flex;align-items:center;gap:8px}.rmg-vs{width:85px;accent-color:#ffd000}';
-document.head.appendChild(st);
-const d=document.createElement("div");
-d.className="rmg-ab";
-d.innerHTML='<button type="button" class="rmg-pb" id="rmg-pb">\u25B6</button><div class="rmg-am"><div class="rmg-as" id="rmg-as">SE\u00D1AL LISTA \u00B7 TOC\u00C1 PLAY</div><div class="rmg-at">ROCK &amp; MUSIC GOYA \u00B7 EN VIVO</div><div class="rmg-sub">128 Kbps Stereo \u00B7 Goya, Corrientes</div></div><div class="rmg-vw"><button type="button" id="rmg-mb" style="background:none;border:0;color:#fff;font-size:16px;cursor:pointer">\uD83D\uDD0A</button><input type="range" class="rmg-vs" id="rmg-vs" min="0" max="1" step="0.02" value="1"></div><audio id="rmg-au" preload="none" playsinline></audio>';
-box.innerHTML="";box.appendChild(d);
-const au=d.querySelector("#rmg-au"),pb=d.querySelector("#rmg-pb"),as=d.querySelector("#rmg-as"),mb=d.querySelector("#rmg-mb"),vs=d.querySelector("#rmg-vs");
-let i=0,on=false;
-function go(k){
-if(k>=urls.length){as.textContent="SE\u00D1AL EN ESPERA";pb.textContent="\u25B6";on=false;return;}
-i=k;au.src=urls[k]+"?t="+Date.now();au.load();
-au.play().then(()=>{on=true;as.textContent="EN EL AIRE \u00B7 SONANDO";pb.textContent="\u275A\u275A";}).catch(()=>go(k+1));
+if(!box||box.dataset.rmgStyled==="1")return;
+box.dataset.rmgStyled="1";
+box.style.cssText="background:#0b0b0b;border:1px solid rgba(255,208,0,.35);border-radius:14px;padding:16px 18px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.45);";
+const top=document.createElement("div");
+top.style.cssText="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;color:#ffd000;";
+top.innerHTML='<span>\u25CF ROCK &amp; MUSIC GOYA \u00B7 SE\u00D1AL EN VIVO</span><span style="color:rgba(255,255,255,.65)">GOYA, CORRIENTES</span>';
+box.insertBefore(top,box.firstChild);
 }
-pb.onclick=()=>{if(on){au.pause();au.removeAttribute("src");au.load();on=false;as.textContent="EN PAUSA \u00B7 TOC\u00C1 PLAY";pb.textContent="\u25B6";}else{as.textContent="CONECTANDO...";pb.textContent="\u23F3";go(0);}};
-au.onerror=()=>{if(on)go(i+1);};
-vs.oninput=()=>{au.volume=Number(vs.value);au.muted=au.volume===0;mb.textContent=au.muted?"\uD83D\uDD07":"\uD83D\uDD0A";};
-mb.onclick=()=>{au.muted=!au.muted;mb.textContent=au.muted?"\uD83D\uDD07":"\uD83D\uDD0A";};
-}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initRmgAudio);else initRmgAudio();
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",styleCaster);else styleCaster();
 })();
