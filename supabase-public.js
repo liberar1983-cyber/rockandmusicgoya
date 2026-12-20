@@ -47,3 +47,29 @@ document.head.appendChild(s);
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
 function safeUrl(v){try{const u=new URL(String(v),window.location.href);if(u.protocol==="http:"||u.protocol==="https:")return u.href;}catch(e){}return"#";}
 })();
+(function(){
+function track(type,label){
+const sb=window.RMG_SUPABASE;
+if(!sb)return;
+sb.from("analytics_events").insert({event_type:type,label:String(label||"").slice(0,120)}).then(()=>{});
+}
+function initStats(){
+if(!window.RMG_SUPABASE){setTimeout(initStats,600);return;}
+track("page_view",location.pathname||"/");
+document.addEventListener("click",e=>{
+const t=e.target;
+if(!t)return;
+if(t.closest(".caster-player")||t.closest('a[href="#radio"]'))track("audio_click","Radio / Audio");
+else if(t.closest(".twitch-live-frame")||t.closest('a[href="#vivo"]')||t.closest('a[href*="twitch.tv"]'))track("video_click","Video En Vivo");
+else if(t.closest(".rmg-news-clickable"))track("news_click",t.closest(".rmg-news-clickable")?.querySelector("h3")?.textContent||"Noticia");
+else if(t.closest(".rmg-ad-button")||t.closest(".rmg-ad-card"))track("ad_click",t.closest(".rmg-ad-card")?.querySelector(".rmg-ad-name")?.textContent||"Chivo / Aliado");
+});
+window.addEventListener("blur",()=>{
+const a=document.activeElement;
+if(!a||a.tagName!=="IFRAME")return;
+if(a.closest(".caster-player"))track("audio_click","Reproductor Audio");
+else if(a.id==="twitch-player")track("video_click","Reproductor Twitch");
+});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initStats);else initStats();
+})();
