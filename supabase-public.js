@@ -113,25 +113,3 @@ document.head.appendChild(s);
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
 function safeUrl(v){try{const u=new URL(String(v),window.location.href);if(u.protocol==="http:"||u.protocol==="https:")return u.href;}catch(e){}return"#";}
 })();
-(function(){
-function initCustomRadioPlayer(){
-const box=document.querySelector(".caster-player");
-if(!box||box.dataset.rmgCustomReady==="1")return;
-box.dataset.rmgCustomReady="1";
-const embed=box.querySelector(".cstrEmbed");
-if(embed){
-embed.setAttribute("data-theme","dark");
-embed.setAttribute("data-color","ffd000");
-}
-const style=document.createElement("style");
-style.textContent='.rmg-audio-shell{background:#0b0b0b;border:1px solid rgba(255,208,0,.35);border-radius:14px;padding:16px 18px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.45);}.rmg-audio-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;}.rmg-audio-badge{display:inline-flex;align-items:center;gap:7px;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.12em;color:#ffd000;text-transform:uppercase;}.rmg-audio-badge i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;display:inline-block;}.rmg-audio-sub{font-size:12px;color:rgba(255,255,255,.68);}';
-document.head.appendChild(style);
-const shell=document.createElement("div");
-shell.className="rmg-audio-shell";
-shell.innerHTML='<div class="rmg-audio-top"><span class="rmg-audio-badge"><i></i>ROCK &amp; MUSIC GOYA · SEÑAL EN VIVO</span><span class="rmg-audio-sub">96 Kbps Stereo · Goya, Corrientes</span></div>';
-if(embed)shell.appendChild(embed);
-box.innerHTML="";
-box.appendChild(shell);
-}
-if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",initCustomRadioPlayer);}else{initCustomRadioPlayer();}
-})();
