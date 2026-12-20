@@ -181,3 +181,74 @@ if (!r) return;
 const f = $(slotFile${slot}).files;
 let url = r.image_url || '';
 if (f) {
+  (function () {
+  async function renderAdminStats() {
+    const dash = document.getElementById('dashboard');
+    if (!dash || typeof sb === 'undefined' || !sb) return;
+
+    let box = document.getElementById('rmgStatsBox');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'rmgStatsBox';
+      box.style.marginTop = '20px';
+      dash.appendChild(box);
+    }
+
+    const { data, error } = await sb
+      .from('analytics_events')
+      .select('event_type,label,created_at')
+      .order('created_at', { ascending: false })
+      .limit(5000);
+
+    if (error) {
+      box.innerHTML = '<div class="notice">Error cargando estadísticas: ' + esc(error.message) + '</div>';
+      return;
+    }
+
+    const rows = data || [];
+    const todayStr = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date());
+    const count = (type, onlyToday = false) => rows.filter(r => {
+      if (r.event_type !== type) return false;
+      if (!onlyToday) return true;
+      const d = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date(r.created_at));
+      return d === todayStr;
+    }).length;
+
+    const cards = [
+      ['Visitas hoy', count('page_view', true)],
+      ['Visitas totales', count('page_view')],
+      ['Clics en Audio / Radio', count('audio_click')],
+      ['Clics en Video En Vivo', count('video_click')],
+      ['Noticias abiertas', count('news_click')],
+      ['Clics en Chivos / Aliados', count('ad_click')]
+    ];
+
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+        <strong>Estadísticas del portal (en tiempo real)</strong>
+        <button type="button" class="ghost" id="rmgRefreshStats">Actualizar números</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;">
+        ${cards.map(([t, n]) => `
+          <div style="padding:16px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.03);">
+            <div style="font-size:12px;opacity:.75;">${esc(t)}</div>
+            <div style="font-size:30px;font-weight:800;color:#ffd000;margin-top:6px;">${n}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+    box.querySelector('#rmgRefreshStats').onclick = renderAdminStats;
+  }
+
+  const origShowApp = window.showApp;
+  if (typeof origShowApp === 'function') {
+    window.showApp = function () {
+      origShowApp();
+      setTimeout(renderAdminStats, 500);
+    };
+  }
+  document.querySelector('[data-section="dashboard"]')?.addEventListener('click', () => {
+    setTimeout(renderAdminStats, 200);
+  });
+})();
