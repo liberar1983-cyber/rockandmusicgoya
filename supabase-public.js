@@ -118,54 +118,20 @@ function initCustomRadioPlayer(){
 const box=document.querySelector(".caster-player");
 if(!box||box.dataset.rmgCustomReady==="1")return;
 box.dataset.rmgCustomReady="1";
-const originalEmbed=box.querySelector(".cstrEmbed");
-const hiddenHost=document.createElement("div");
-hiddenHost.style.cssText="position:fixed;left:-9999px;top:0;width:320px;height:120px;opacity:0;pointer-events:none;";
-if(originalEmbed)hiddenHost.appendChild(originalEmbed);
-document.body.appendChild(hiddenHost);
-const style=document.createElement("style");
-style.textContent='.rmg-audio-box{background:#0b0b0b;border:1px solid rgba(255,208,0,.35);border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.45);}.rmg-play-btn{width:62px;height:62px;border-radius:50%;border:0;background:#ffd000;color:#080808;font-size:24px;font-weight:900;cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 0 22px rgba(255,208,0,.3);}.rmg-play-btn:hover{transform:scale(1.06);box-shadow:0 0 28px rgba(255,208,0,.5);}.rmg-audio-meta{flex:1;min-width:180px;}.rmg-audio-status{display:inline-flex;align-items:center;gap:7px;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.12em;color:#ffd000;text-transform:uppercase;}.rmg-audio-status i{width:8px;height:8px;border-radius:50%;background:#666;display:inline-block;}.rmg-audio-status.live i{background:#22c55e;box-shadow:0 0 10px #22c55e;}.rmg-audio-status.loading i{background:#ffd000;}.rmg-audio-title{font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:800;letter-spacing:.02em;color:#fff;line-height:1.1;margin-top:4px;}.rmg-audio-sub{font-size:12px;color:rgba(255,255,255,.68);margin-top:3px;}.rmg-vol-wrap{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.1);}.rmg-mute-btn{background:transparent;border:0;color:#fff;font-size:16px;cursor:pointer;padding:0 2px;}.rmg-vol-slider{width:88px;accent-color:#ffd000;cursor:pointer;}';
-document.head.appendChild(style);
-const player=document.createElement("div");
-player.className="rmg-audio-box";
-player.innerHTML='<button type="button" class="rmg-play-btn" id="rmg-play-btn" aria-label="Reproducir o pausar radio">\u25B6</button><div class="rmg-audio-meta"><div class="rmg-audio-status" id="rmg-audio-status"><i></i><span id="rmg-status-text">SE\u00D1AL LISTA \u00B7 TOC\u00C1 PLAY</span></div><div class="rmg-audio-title">ROCK &amp; MUSIC GOYA \u00B7 EN VIVO</div><div class="rmg-audio-sub">96 Kbps Stereo \u00B7 Goya, Corrientes</div></div><div class="rmg-vol-wrap"><button type="button" class="rmg-mute-btn" id="rmg-mute-btn" aria-label="Silenciar">\uD83D\uDD0A</button><input type="range" class="rmg-vol-slider" id="rmg-vol-slider" min="0" max="1" step="0.02" value="1" aria-label="Volumen"></div>';
-box.innerHTML="";
-box.appendChild(player);
-const playBtn=player.querySelector("#rmg-play-btn");
-const statusBox=player.querySelector("#rmg-audio-status");
-const statusText=player.querySelector("#rmg-status-text");
-const muteBtn=player.querySelector("#rmg-mute-btn");
-const volSlider=player.querySelector("#rmg-vol-slider");
-let playing=false;
-function setState(cls,txt,icon){statusBox.className="rmg-audio-status "+cls;statusText.textContent=txt;if(icon)playBtn.textContent=icon;}
-function getWidgetAudio(){return hiddenHost.querySelector("audio");}
-function clickWidgetBtn(){const b=hiddenHost.querySelector("button,[role='button'],.play,.pause,.jp-play,.jp-pause");if(b)b.click();}
-playBtn.addEventListener("click",()=>{
-const wa=getWidgetAudio();
-if(playing){
-if(wa)wa.pause();else clickWidgetBtn();
-playing=false;setState("","EN PAUSA \u00B7 TOC\u00C1 PLAY","\u25B6");
-}else{
-setState("loading","CONECTANDO SE\u00D1AL...","\u23F3");
-clickWidgetBtn();
-setTimeout(()=>{
-const a=getWidgetAudio();
-if(a){a.volume=Number(volSlider.value);a.muted=false;a.play().catch(()=>{});}
-playing=true;setState("live","EN EL AIRE \u00B7 SONANDO","\u275A\u275A");
-},450);
+const embed=box.querySelector(".cstrEmbed");
+if(embed){
+embed.setAttribute("data-theme","dark");
+embed.setAttribute("data-color","ffd000");
 }
-});
-volSlider.addEventListener("input",()=>{
-const a=getWidgetAudio();
-if(a){a.volume=Number(volSlider.value);a.muted=a.volume===0;}
-muteBtn.textContent=Number(volSlider.value)===0?"\uD83D\uDD07":"\uD83D\uDD0A";
-});
-muteBtn.addEventListener("click",()=>{
-const a=getWidgetAudio();
-if(a){a.muted=!a.muted;muteBtn.textContent=a.muted?"\uD83D\uDD07":"\uD83D\uDD0A";}
-else{muteBtn.textContent=muteBtn.textContent==="\uD83D\uDD0A"?"\uD83D\uDD07":"\uD83D\uDD0A";}
-});
+const style=document.createElement("style");
+style.textContent='.rmg-audio-shell{background:#0b0b0b;border:1px solid rgba(255,208,0,.35);border-radius:14px;padding:16px 18px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.45);}.rmg-audio-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;}.rmg-audio-badge{display:inline-flex;align-items:center;gap:7px;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.12em;color:#ffd000;text-transform:uppercase;}.rmg-audio-badge i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;display:inline-block;}.rmg-audio-sub{font-size:12px;color:rgba(255,255,255,.68);}';
+document.head.appendChild(style);
+const shell=document.createElement("div");
+shell.className="rmg-audio-shell";
+shell.innerHTML='<div class="rmg-audio-top"><span class="rmg-audio-badge"><i></i>ROCK &amp; MUSIC GOYA · SEÑAL EN VIVO</span><span class="rmg-audio-sub">96 Kbps Stereo · Goya, Corrientes</span></div>';
+if(embed)shell.appendChild(embed);
+box.innerHTML="";
+box.appendChild(shell);
 }
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",initCustomRadioPlayer);}else{initCustomRadioPlayer();}
 })();
-
