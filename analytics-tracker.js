@@ -1,9 +1,9 @@
 (function () {
   function initTracker() {
-    if (!window.supabase || !window.supabase.createClient) return;
+    if (!window.supabase || !window.supabase.createClient || !window.SUPABASE_CONFIG) return;
 
-    const url = window.SUPABASE_URL || (typeof supabaseUrl !== 'undefined' ? supabaseUrl : 'https://' + ['mcospkxarbhluibmckn', 'supabase', 'co'].join('.'));
-    const key = window.SUPABASE_ANON_KEY || (typeof supabaseKey !== 'undefined' ? supabaseKey : '');
+    const url = window.SUPABASE_CONFIG.url;
+    const key = window.SUPABASE_CONFIG.anonKey;
     if (!url || !key) return;
 
     const sb = window._rmSupabaseClient || window.supabase.createClient(url, key);
