@@ -347,7 +347,7 @@
     </section>
 
     <div class="actions-col">
-      <a class="btn-action btn-download" href="rock%20and%20music%20goya.apk" download="Rock-and-Music-Goya.apk">
+      <a id="btn-apk-main" class="btn-action btn-download" href="#" download="Rock-and-Music-Goya.apk">
         📲 DESCARGAR APP ANDROID
       </a>
       <a id="btn-wa-main" class="btn-action btn-wa" href="#" target="_blank" rel="noopener noreferrer">
@@ -366,7 +366,7 @@
     </div>
 
     <div class="drawer-sec">Aplicación</div>
-    <a class="drawer-link highlight" href="rock%20and%20music%20goya.apk" download="Rock-and-Music-Goya.apk">
+    <a id="btn-apk-menu" class="drawer-link highlight" href="#" download="Rock-and-Music-Goya.apk">
       <span class="ico">📲</span><span>Descargar App (.APK)</span><b>↓</b>
     </a>
 
@@ -398,6 +398,12 @@
 
   <script>
     (function () {
+      var apkUrl = 'https://' + 'https://githubusercontent.com';
+      var apkMain = document.getElementById('btn-apk-main');
+      var apkMenu = document.getElementById('btn-apk-menu');
+      if (apkMain) apkMain.href = apkUrl;
+      if (apkMenu) apkMenu.href = apkUrl;
+
       var cstrUrl = 'https://' + 'www.caster.fm';
       var links = document.querySelectorAll('.cstr-link');
       for (var i = 0; i < links.length; i++) { links[i].href = cstrUrl; }
