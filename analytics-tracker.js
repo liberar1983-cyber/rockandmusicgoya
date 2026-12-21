@@ -1,20 +1,30 @@
 (function () {
-  var attempts = 0;
+  function boot() {
+    if (!window.SUPABASE_CONFIG) {
+      var cfg = document.createElement('script');
+      cfg.src = '/supabase-config.js';
+      cfg.onload = boot;
+      document.head.appendChild(cfg);
+      return;
+    }
 
-  function startTracking() {
-    if (!window.supabase || !window.supabase.createClient || !window.SUPABASE_CONFIG) {
-      attempts++;
-      if (attempts < 40) {
-        setTimeout(startTracking, 250);
+    if (!window.supabase || !window.supabase.createClient) {
+      if (!document.getElementById('rm-sb-sdk')) {
+        var sdk = document.createElement('script');
+        sdk.id = 'rm-sb-sdk';
+        sdk.src = 'https://' + ['cdn', 'jsdelivr', 'net'].join('.') + '/npm/@supabase/supabase-js@2';
+        sdk.onload = boot;
+        document.head.appendChild(sdk);
+      } else {
+        setTimeout(boot, 250);
       }
       return;
     }
 
-    var url = window.SUPABASE_CONFIG.url;
-    var key = window.SUPABASE_CONFIG.anonKey;
-    if (!url || !key) return;
-
-    var sb = window._rmSupabaseClient || window.supabase.createClient(url, key);
+    var sb = window._rmSupabaseClient || window.supabase.createClient(
+      window.SUPABASE_CONFIG.url,
+      window.SUPABASE_CONFIG.anonKey
+    );
     window._rmSupabaseClient = sb;
 
     var path = window.location.pathname.toLowerCase();
@@ -26,9 +36,7 @@
 
     if (!sessionStorage.getItem(storageKey)) {
       sessionStorage.setItem(storageKey, '1');
-      sb.rpc('register_visit', { p_source: source }).then(function (res) {
-        if (res && res.error) console.error('Error visita:', res.error);
-      });
+      sb.rpc('register_visit', { p_source: source }).catch(function () {});
     }
 
     var sessionId = 'user_' + Math.random().toString(36).substring(2, 11);
@@ -46,5 +54,5 @@
     });
   }
 
-  startTracking();
+  boot();
 })();
