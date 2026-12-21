@@ -1,28 +1,38 @@
 (function () {
-  function initTracker() {
-    if (!window.supabase || !window.supabase.createClient || !window.SUPABASE_CONFIG) return;
+  var attempts = 0;
 
-    const url = window.SUPABASE_CONFIG.url;
-    const key = window.SUPABASE_CONFIG.anonKey;
+  function startTracking() {
+    if (!window.supabase || !window.supabase.createClient || !window.SUPABASE_CONFIG) {
+      attempts++;
+      if (attempts < 40) {
+        setTimeout(startTracking, 250);
+      }
+      return;
+    }
+
+    var url = window.SUPABASE_CONFIG.url;
+    var key = window.SUPABASE_CONFIG.anonKey;
     if (!url || !key) return;
 
-    const sb = window._rmSupabaseClient || window.supabase.createClient(url, key);
+    var sb = window._rmSupabaseClient || window.supabase.createClient(url, key);
     window._rmSupabaseClient = sb;
 
-    const path = window.location.pathname.toLowerCase();
+    var path = window.location.pathname.toLowerCase();
     if (path.includes('/admin')) return;
 
-    const source = path.includes('/app') ? 'app' : 'web';
-    const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
-    const storageKey = 'rm_visit_' + source + '_' + todayStr;
+    var source = path.includes('/app') ? 'app' : 'web';
+    var todayStr = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
+    var storageKey = 'rm_visit_' + source + '_' + todayStr;
 
     if (!sessionStorage.getItem(storageKey)) {
       sessionStorage.setItem(storageKey, '1');
-      sb.rpc('register_visit', { p_source: source }).catch(function () {});
+      sb.rpc('register_visit', { p_source: source }).then(function (res) {
+        if (res && res.error) console.error('Error visita:', res.error);
+      });
     }
 
-    const sessionId = 'user_' + Math.random().toString(36).substring(2, 11);
-    const channel = sb.channel('rm_live_audience', {
+    var sessionId = 'user_' + Math.random().toString(36).substring(2, 11);
+    var channel = sb.channel('rm_live_audience', {
       config: { presence: { key: sessionId } }
     });
 
@@ -36,9 +46,5 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTracker);
-  } else {
-    initTracker();
-  }
+  startTracking();
 })();
