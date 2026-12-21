@@ -11,9 +11,6 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="../assets/logo-rock-and-music-goya.png" />
   <link rel="apple-touch-icon" href="../assets/logo-rock-and-music-goya.png" />
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
   <style>
     :root {
       --gold: #E5A91E;
@@ -30,7 +27,7 @@
         radial-gradient(circle at 50% 0%, rgba(229,169,30,0.16), transparent 45%),
         linear-gradient(180deg, #0b0b0b 0%, #050505 100%);
       color: var(--text);
-      font-family: 'Manrope', system-ui, sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       min-height: 100svh;
       display: flex;
       justify-content: center;
@@ -59,7 +56,7 @@
       background: rgba(229,169,30,0.14);
       border: 1px solid rgba(229,169,30,0.4);
       color: var(--gold);
-      font-family: 'DM Mono', monospace;
+      font-family: monospace;
       font-size: 11px;
       letter-spacing: 0.12em;
     }
@@ -86,9 +83,8 @@
     .install-banner.show { display: flex; }
     .install-banner strong {
       display: block;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 20px;
-      line-height: 1;
+      font-size: 16px;
+      line-height: 1.1;
       text-transform: uppercase;
     }
     .install-banner small { font-size: 11px; font-weight: 600; opacity: 0.85; }
@@ -117,7 +113,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
-      font-family: 'DM Mono', monospace;
+      font-family: monospace;
       font-size: 10px;
       letter-spacing: 0.14em;
       color: var(--gold);
@@ -195,7 +191,7 @@
     }
     .foot {
       text-align: center;
-      font-family: 'DM Mono', monospace;
+      font-family: monospace;
       font-size: 10px;
       color: var(--muted);
       letter-spacing: 0.12em;
@@ -228,9 +224,9 @@
       </div>
       <div class="caster-wrap">
         <div class="cstrEmbed" data-type="newStreamPlayer" data-publicToken="d1fa40a2-a56d-43e0-b32d-c4419cc3a7b8" data-theme="light" data-color="080808" data-channelId="" data-rendered="false">
-          <a href="https://caster.fm">Shoutcast Hosting</a>
-          <a href="https://caster.fm">Stream Hosting</a>
-          <a href="https://caster.fm">Radio Server Hosting</a>
+          <a href="#">Shoutcast Hosting</a>
+          <a href="#">Stream Hosting</a>
+          <a href="#">Radio Server Hosting</a>
         </div>
       </div>
     </section>
@@ -250,10 +246,10 @@
     </section>
 
     <div class="grid-btns">
-      <a class="btn wa" href="https://wa.me" target="_blank" rel="noopener noreferrer">
+      <a id="btn-wa" class="btn wa" href="#" target="_blank" rel="noopener noreferrer">
         ✆ MENSAJE EN VIVO POR WHATSAPP
       </a>
-      <a class="btn gold-outline" href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+      <a id="btn-ig" class="btn gold-outline" href="#" target="_blank" rel="noopener noreferrer">
         ◎ INSTAGRAM
       </a>
       <a class="btn" href="../index.html">
@@ -268,11 +264,19 @@
     (function () {
       var iframe = document.getElementById('app-twitch');
       if (iframe) {
-        var host = window.location.hostname;
-        var parents = ['rockandmusicgoya.vercel.app'];
-        if (host && parents.indexOf(host) === -1) { parents.push(host); }
-        var parentQuery = parents.map(function (p) { return 'parent=' + encodeURIComponent(p); }).join('&');
-        iframe.src = 'https://twitch.tv&' + parentQuery + '&autoplay=false&muted=false';
+        var host = window.location.hostname || 'rockandmusicgoya.vercel.app';
+        var base = 'https://' + 'player.twitch.tv/?channel=rockandmusicdigital';
+        iframe.src = base + '&parent=' + encodeURIComponent(host) + '&parent=rockandmusicgoya.vercel.app&autoplay=false&muted=false';
+      }
+
+      var waBtn = document.getElementById('btn-wa');
+      if (waBtn) {
+        waBtn.href = 'https://' + 'wa.me/?text=' + encodeURIComponent('Hola Rock & Music Goya! Los estoy escuchando desde la App');
+      }
+
+      var igBtn = document.getElementById('btn-ig');
+      if (igBtn) {
+        igBtn.href = 'https://' + 'https://instagram.com';
       }
 
       if ('serviceWorker' in navigator) {
@@ -313,12 +317,16 @@
           artist: 'Emisora Digital · Goya, Corrientes',
           album: 'Señal Online 24/7',
           artwork: [
-            { src: 'https://vercel.app', sizes: '512x512', type: 'image/png' }
+            { src: window.location.origin + '/assets/logo-rock-and-music-goya.png', sizes: '512x512', type: 'image/png' }
           ]
         });
       }
+
+      var s = document.createElement('script');
+      s.src = 'https://' + 'cdn.cloud.caster.fm/widgets/embed.js';
+      s.async = true;
+      document.body.appendChild(s);
     })();
   </script>
-  <script src="https://caster.fm" async></script>
 </body>
 </html>
