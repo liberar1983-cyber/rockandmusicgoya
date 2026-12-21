@@ -24,41 +24,72 @@
     body {
       margin: 0;
       background:
-        radial-gradient(circle at 50% 0%, rgba(229,169,30,0.16), transparent 45%),
-        linear-gradient(180deg, #0b0b0b 0%, #050505 100%);
+        radial-gradient(circle at 50% 0%, rgba(229,169,30,0.22), transparent 48%),
+        linear-gradient(180deg, #0c0c0c 0%, #050505 100%);
       color: var(--text);
       font-family: system-ui, -apple-system, sans-serif;
       min-height: 100svh;
       display: flex;
       justify-content: center;
-      padding: 16px 14px 32px;
+      padding: 12px 14px 26px;
+      overflow-x: hidden;
     }
     .app {
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 11px;
     }
     .top {
+      position: relative;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 4px 2px;
+      justify-content: center;
+      padding: 6px 44px;
+      min-height: 86px;
     }
-    .top img { height: 48px; width: auto; display: block; }
-    .on-air {
-      display: inline-flex;
+    .top img {
+      height: 82px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 6px 20px rgba(229,169,30,0.25));
+    }
+    .menu-btn {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(229,169,30,0.35);
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(229,169,30,0.14);
-      border: 1px solid rgba(229,169,30,0.4);
-      color: var(--gold);
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .menu-btn span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       font-family: monospace;
-      font-size: 11px;
-      letter-spacing: 0.12em;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-top: -4px;
     }
     .dot {
       width: 7px;
@@ -73,48 +104,41 @@
       display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 16px;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
       background: linear-gradient(135deg, var(--gold2), var(--gold));
       color: #080808;
-      box-shadow: 0 12px 30px rgba(229,169,30,0.22);
     }
     .install-banner.show { display: flex; }
-    .install-banner strong {
-      display: block;
-      font-size: 16px;
-      line-height: 1.1;
-      text-transform: uppercase;
-    }
-    .install-banner small { font-size: 11px; font-weight: 600; opacity: 0.85; }
+    .install-banner strong { display: block; font-size: 14px; text-transform: uppercase; }
+    .install-banner small { font-size: 10px; font-weight: 600; opacity: 0.85; }
     .install-banner button {
       background: #080808;
       color: var(--gold);
       border: 0;
-      border-radius: 10px;
-      padding: 10px 14px;
+      border-radius: 9px;
+      padding: 8px 12px;
       font-weight: 800;
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
-      white-space: nowrap;
     }
     .card {
       background: var(--card);
       border: 1px solid rgba(229,169,30,0.2);
-      border-radius: 20px;
-      padding: 14px;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
     }
     .card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 7px;
       font-family: monospace;
-      font-size: 10px;
+      font-size: 9px;
       letter-spacing: 0.14em;
       color: var(--gold);
     }
@@ -122,9 +146,9 @@
     .caster-wrap {
       background: #090909;
       border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 14px;
-      padding: 10px;
-      min-height: 115px;
+      border-radius: 12px;
+      padding: 6px 8px;
+      min-height: 82px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -133,11 +157,13 @@
     .video-wrap {
       position: relative;
       width: 100%;
+      max-height: 195px;
       aspect-ratio: 16 / 9;
       background: #050505;
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid rgba(255,255,255,0.08);
+      margin: 0 auto;
     }
     .video-wrap iframe {
       position: absolute;
@@ -146,55 +172,123 @@
       height: 100%;
       border: 0;
     }
-    .grid-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .btn {
+    .btn-wa {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 48px;
-      padding: 10px 12px;
+      min-height: 46px;
+      padding: 10px 14px;
       border-radius: 14px;
       text-decoration: none;
       font-weight: 800;
       font-size: 12px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      border: 1px solid rgba(255,255,255,0.1);
-      background: rgba(255,255,255,0.04);
-      color: var(--text);
-    }
-    .btn.wa {
-      grid-column: 1 / -1;
       background: #25D366;
       color: #05140a;
-      border-color: #25D366;
-      font-size: 13px;
-    }
-    .btn.gold-outline {
-      border-color: rgba(229,169,30,0.45);
-      color: var(--gold);
-    }
-    .ios-tip {
-      display: none;
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      background: rgba(255,255,255,0.03);
-      border: 1px dashed rgba(229,169,30,0.3);
-      border-radius: 12px;
-      padding: 10px 12px;
+      box-shadow: 0 10px 24px rgba(37,211,102,0.2);
     }
     .foot {
       text-align: center;
       font-family: monospace;
-      font-size: 10px;
+      font-size: 9px;
       color: var(--muted);
       letter-spacing: 0.12em;
+    }
+
+    /* Menú lateral desplegable */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(82vw, 310px);
+      background: #0f0f0f;
+      border-left: 1px solid rgba(229,169,30,0.25);
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform 0.28s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 16px;
+      gap: 10px;
+      overflow-y: auto;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .drawer-top span {
+      font-family: monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+    .drawer-close {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .drawer-sec {
+      font-family: monospace;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .drawer-link.highlight {
+      border-color: rgba(229,169,30,0.45);
+      background: rgba(229,169,30,0.1);
+      color: var(--gold);
+    }
+    .drawer-link .ico {
+      width: 24px;
+      text-align: center;
+      font-size: 15px;
+    }
+    .drawer-link b {
+      margin-left: auto;
+      color: var(--gold);
+      font-size: 14px;
     }
   </style>
 </head>
@@ -202,25 +296,25 @@
   <main class="app">
     <header class="top">
       <img src="../assets/logo-rock-and-music-goya.png" alt="Rock &amp; Music Goya" />
-      <div class="on-air"><span class="dot"></span>EN VIVO</div>
+      <button id="open-menu" class="menu-btn" type="button" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
     </header>
+
+    <div class="status-bar"><span class="dot"></span>SEÑAL EN VIVO · GOYA, CORRIENTES</div>
 
     <div id="install-banner" class="install-banner">
       <div>
         <strong>Instalar App R&amp;M Goya</strong>
-        <small>Escuchá en segundo plano con logo en tu celu</small>
+        <small>Escuchá en segundo plano con logo</small>
       </div>
       <button id="btn-install" type="button">INSTALAR</button>
     </div>
 
-    <div id="ios-tip" class="ios-tip">
-      En iPhone: tocá <strong>Compartir</strong> (cuadrado con flecha) y elegí <strong>"Agregar a inicio"</strong>.
-    </div>
-
     <section class="card" aria-label="Radio en vivo">
       <div class="card-head">
-        <span>▶ RADIO ONLINE 24/7</span>
-        <span>GOYA · CORRIENTES</span>
+        <span>▶ RADIO ONLINE</span>
+        <span>24 / 7</span>
       </div>
       <div class="caster-wrap">
         <div class="cstrEmbed" data-type="newStreamPlayer" data-publicToken="d1fa40a2-a56d-43e0-b32d-c4419cc3a7b8" data-theme="light" data-color="080808" data-channelId="" data-rendered="false">
@@ -234,7 +328,7 @@
     <section class="card" aria-label="Transmisión en vivo">
       <div class="card-head">
         <span>● VIDEO EN VIVO</span>
-        <span>TWITCH STREAM</span>
+        <span>TWITCH</span>
       </div>
       <div class="video-wrap">
         <iframe id="app-twitch"
@@ -245,28 +339,54 @@
       </div>
     </section>
 
-    <div class="grid-btns">
-      <a id="btn-wa" class="btn wa" href="#" target="_blank" rel="noopener noreferrer">
-        ✆ MENSAJE EN VIVO POR WHATSAPP
-      </a>
-      <a id="btn-ig" class="btn gold-outline" href="#" target="_blank" rel="noopener noreferrer">
-        ◎ INSTAGRAM
-      </a>
-      <a class="btn" href="../index.html">
-        🌐 PORTAL WEB
-      </a>
-    </div>
+    <a id="btn-wa-main" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer">
+      ✆ ENVIAR MENSAJE EN VIVO
+    </a>
 
     <div class="foot">ROCK &amp; MUSIC GOYA · EMISORA DIGITAL</div>
   </main>
+
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="app-drawer" class="drawer" aria-label="Menú principal">
+    <div class="drawer-top">
+      <span>MENÚ · R&amp;M GOYA</span>
+      <button id="close-menu" class="drawer-close" type="button" aria-label="Cerrar menú">×</button>
+    </div>
+
+    <div class="drawer-sec">Portal Oficial</div>
+    <a class="drawer-link highlight" href="../index.html#noticias">
+      <span class="ico">📰</span><span>Noticias</span><b>↗</b>
+    </a>
+    <a class="drawer-link" href="../index.html#programacion">
+      <span class="ico">🎙️</span><span>Programación</span><b>↗</b>
+    </a>
+    <a class="drawer-link" href="../index.html">
+      <span class="ico">🌐</span><span>Portal Completo</span><b>↗</b>
+    </a>
+
+    <div class="drawer-sec">Nuestras Redes</div>
+    <a id="link-wa" class="drawer-link" href="#" target="_blank" rel="noopener noreferrer">
+      <span class="ico">✆</span><span>WhatsApp</span><b>↗</b>
+    </a>
+    <a id="link-fb" class="drawer-link" href="#" target="_blank" rel="noopener noreferrer">
+      <span class="ico">f</span><span>Facebook</span><b>↗</b>
+    </a>
+    <a id="link-ig" class="drawer-link" href="#" target="_blank" rel="noopener noreferrer">
+      <span class="ico">◎</span><span>Instagram</span><b>↗</b>
+    </a>
+    <a id="link-tw" class="drawer-link" href="#" target="_blank" rel="noopener noreferrer">
+      <span class="ico">⌁</span><span>Twitch</span><b>↗</b>
+    </a>
+    <a id="link-yt" class="drawer-link" href="#" target="_blank" rel="noopener noreferrer">
+      <span class="ico">▶</span><span>YouTube</span><b>↗</b>
+    </a>
+  </aside>
 
   <script>
     (function () {
       var cstrUrl = 'https://' + 'www.caster.fm';
       var links = document.querySelectorAll('.cstr-link');
-      for (var i = 0; i < links.length; i++) {
-        links[i].href = cstrUrl;
-      }
+      for (var i = 0; i < links.length; i++) { links[i].href = cstrUrl; }
 
       var iframe = document.getElementById('app-twitch');
       if (iframe) {
@@ -275,15 +395,37 @@
         iframe.src = base + '&parent=' + encodeURIComponent(host) + '&parent=rockandmusicgoya.vercel.app&autoplay=false&muted=false';
       }
 
-      var waBtn = document.getElementById('btn-wa');
-      if (waBtn) {
-        waBtn.href = 'https://' + 'wa.me/?text=' + encodeURIComponent('Hola Rock & Music Goya! Los estoy escuchando desde la App');
-      }
+      var waHref = 'https://' + 'wa.me/?text=' + encodeURIComponent('Hola Rock & Music Goya! Los estoy escuchando desde la App');
+      var waMain = document.getElementById('btn-wa-main');
+      var waMenu = document.getElementById('link-wa');
+      if (waMain) waMain.href = waHref;
+      if (waMenu) waMenu.href = waHref;
 
-      var igBtn = document.getElementById('btn-ig');
-      if (igBtn) {
-        igBtn.href = 'https://' + 'https://instagram.com';
+      var fb = document.getElementById('link-fb');
+      if (fb) fb.href = 'https://' + 'https://facebook.com';
+
+      var ig = document.getElementById('link-ig');
+      if (ig) ig.href = 'https://' + 'https://instagram.com';
+
+      var tw = document.getElementById('link-tw');
+      if (tw) tw.href = 'https://' + 'www.twitch.tv/rockandmusicdigital';
+
+      var yt = document.getElementById('link-yt');
+      if (yt) yt.href = 'https://' + 'https://youtube.com';
+
+      var openBtn = document.getElementById('open-menu');
+      var closeBtn = document.getElementById('close-menu');
+      var drawer = document.getElementById('app-drawer');
+      var backdrop = document.getElementById('drawer-backdrop');
+
+      function toggleMenu(show) {
+        if (!drawer || !backdrop) return;
+        drawer.classList.toggle('open', show);
+        backdrop.classList.toggle('open', show);
       }
+      if (openBtn) openBtn.addEventListener('click', function () { toggleMenu(true); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { toggleMenu(false); });
+      if (backdrop) backdrop.addEventListener('click', function () { toggleMenu(false); });
 
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('sw.js').catch(function () {});
@@ -308,13 +450,6 @@
             if (banner) { banner.classList.remove('show'); }
           });
         });
-      }
-
-      var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-      var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-      if (isIos && !isStandalone) {
-        var iosTip = document.getElementById('ios-tip');
-        if (iosTip) { iosTip.style.display = 'block'; }
       }
 
       if ('mediaSession' in navigator) {
