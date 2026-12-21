@@ -2,7 +2,7 @@
   "name": "Rock & Music Goya",
   "short_name": "R&M Goya",
   "description": "Emisora Digital desde Goya, Corrientes. Radio en vivo y transmisión audiovisual.",
-  "start_url": "/app/",
+  "start_url": "/app/index.html",
   "scope": "/app/",
   "display": "standalone",
   "orientation": "portrait",
