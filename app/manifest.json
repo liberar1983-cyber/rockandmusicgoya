@@ -1,0 +1,25 @@
+{
+  "name": "Rock & Music Goya",
+  "short_name": "R&M Goya",
+  "description": "Emisora Digital desde Goya, Corrientes. Radio en vivo y transmisión audiovisual.",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080808",
+  "theme_color": "#E5A91E",
+  "icons": [
+    {
+      "src": "/assets/logo-rock-and-music-goya.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/logo-rock-and-music-goya.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
