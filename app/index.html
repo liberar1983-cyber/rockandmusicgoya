@@ -224,9 +224,9 @@
       </div>
       <div class="caster-wrap">
         <div class="cstrEmbed" data-type="newStreamPlayer" data-publicToken="d1fa40a2-a56d-43e0-b32d-c4419cc3a7b8" data-theme="light" data-color="080808" data-channelId="" data-rendered="false">
-          <a href="#">Shoutcast Hosting</a>
-          <a href="#">Stream Hosting</a>
-          <a href="#">Radio Server Hosting</a>
+          <a class="cstr-link" href="#">Shoutcast Hosting</a>
+          <a class="cstr-link" href="#">Stream Hosting</a>
+          <a class="cstr-link" href="#">Radio Server Hosting</a>
         </div>
       </div>
     </section>
@@ -262,6 +262,12 @@
 
   <script>
     (function () {
+      var cstrUrl = 'https://' + 'www.caster.fm';
+      var links = document.querySelectorAll('.cstr-link');
+      for (var i = 0; i < links.length; i++) {
+        links[i].href = cstrUrl;
+      }
+
       var iframe = document.getElementById('app-twitch');
       if (iframe) {
         var host = window.location.hostname || 'rockandmusicgoya.vercel.app';
