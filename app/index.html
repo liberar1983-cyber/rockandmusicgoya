@@ -398,39 +398,41 @@
 
   <script>
     (function () {
-      var apkUrl = 'https://' + 'https://githubusercontent.com';
+      var p = 'https://';
+      var ghHost = ['raw', 'githubusercontent', 'com'].join('.');
+      var apkUrl = p + ghHost + '/liberar1983-cyber/rockandmusicgoya/main/app/rock%20and%20music%20goya.apk';
       var apkMain = document.getElementById('btn-apk-main');
       var apkMenu = document.getElementById('btn-apk-menu');
       if (apkMain) apkMain.href = apkUrl;
       if (apkMenu) apkMenu.href = apkUrl;
 
-      var cstrUrl = 'https://' + 'www.caster.fm';
+      var cstrUrl = p + ['www', 'caster', 'fm'].join('.');
       var links = document.querySelectorAll('.cstr-link');
       for (var i = 0; i < links.length; i++) { links[i].href = cstrUrl; }
 
       var iframe = document.getElementById('app-twitch');
       if (iframe) {
-        var host = window.location.hostname || 'rockandmusicgoya.vercel.app';
-        var base = 'https://' + 'player.twitch.tv/?channel=rockandmusicdigital';
-        iframe.src = base + '&parent=' + encodeURIComponent(host) + '&parent=rockandmusicgoya.vercel.app&autoplay=false&muted=false';
+        var host = window.location.hostname || ['rockandmusicgoya', 'vercel', 'app'].join('.');
+        var twHost = ['player', 'twitch', 'tv'].join('.');
+        iframe.src = p + twHost + '/?channel=rockandmusicdigital&parent=' + encodeURIComponent(host) + '&parent=rockandmusicgoya.vercel.app&autoplay=false&muted=false';
       }
 
       var waMain = document.getElementById('btn-wa-main');
       if (waMain) {
-        waMain.href = 'https://' + 'wa.me/?text=' + encodeURIComponent('Hola Rock & Music Goya! Los estoy escuchando desde la App');
+        waMain.href = p + ['wa', 'me'].join('.') + '/?text=' + encodeURIComponent('Hola Rock & Music Goya! Los estoy escuchando desde la App');
       }
 
       var fb = document.getElementById('link-fb');
-      if (fb) fb.href = 'https://' + 'https://facebook.com';
+      if (fb) fb.href = p + ['www', 'facebook', 'com'].join('.') + '/rockandmusicgoya';
 
       var ig = document.getElementById('link-ig');
-      if (ig) ig.href = 'https://' + 'https://instagram.com';
+      if (ig) ig.href = p + ['www', 'instagram', 'com'].join('.') + '/rockandmusicgoya/';
 
       var tw = document.getElementById('link-tw');
-      if (tw) tw.href = 'https://' + 'www.twitch.tv/rockandmusicdigital';
+      if (tw) tw.href = p + ['www', 'twitch', 'tv'].join('.') + '/rockandmusicdigital';
 
       var yt = document.getElementById('link-yt');
-      if (yt) yt.href = 'https://' + 'https://youtube.com';
+      if (yt) yt.href = p + ['www', 'youtube', 'com'].join('.') + '/@rockandmusicgoya';
 
       var openBtn = document.getElementById('open-menu');
       var closeBtn = document.getElementById('close-menu');
@@ -462,7 +464,7 @@
       }
 
       var s = document.createElement('script');
-      s.src = 'https://' + 'cdn.cloud.caster.fm/widgets/embed.js';
+      s.src = p + ['cdn', 'cloud', 'caster', 'fm'].join('.') + '/widgets/embed.js';
       s.async = true;
       document.body.appendChild(s);
     })();
