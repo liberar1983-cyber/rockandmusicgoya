@@ -208,52 +208,6 @@
       letter-spacing: 0.12em;
     }
 
-    /* Ventana de ayuda para instalación */
-    .install-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.82);
-      backdrop-filter: blur(5px);
-      z-index: 120;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-    .install-modal.open { display: flex; }
-    .install-box {
-      width: 100%;
-      max-width: 340px;
-      background: #141414;
-      border: 1px solid rgba(229,169,30,0.45);
-      border-radius: 18px;
-      padding: 18px 16px;
-      text-align: center;
-    }
-    .install-box h3 {
-      margin: 0 0 8px;
-      color: var(--gold);
-      font-size: 16px;
-      text-transform: uppercase;
-    }
-    .install-box p {
-      margin: 0 0 14px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: #ddd;
-    }
-    .install-box button {
-      background: var(--gold);
-      color: #080808;
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 18px;
-      font-weight: 800;
-      font-size: 12px;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
     /* Menú lateral desplegable */
     .drawer-backdrop {
       position: fixed;
@@ -393,9 +347,9 @@
     </section>
 
     <div class="actions-col">
-      <button id="btn-download-main" class="btn-action btn-download" type="button">
-        📲 DESCARGAR APP EN MI CELULAR
-      </button>
+      <a class="btn-action btn-download" href="rock%20and%20music%20goya.apk" download="Rock-and-Music-Goya.apk">
+        📲 DESCARGAR APP ANDROID
+      </a>
       <a id="btn-wa-main" class="btn-action btn-wa" href="#" target="_blank" rel="noopener noreferrer">
         ✆ ENVIAR MENSAJE EN VIVO POR WHATSAPP
       </a>
@@ -403,18 +357,6 @@
 
     <div class="foot">ROCK &amp; MUSIC GOYA · EMISORA DIGITAL</div>
   </main>
-
-  <div id="install-modal" class="install-modal">
-    <div class="install-box">
-      <h3>Instalar Rock &amp; Music Goya</h3>
-      <p id="install-instructions">
-        1. Si abriste este link desde WhatsApp, tocá los <strong>3 puntitos (⋮)</strong> arriba a la derecha y elegí <strong>"Abrir en Chrome"</strong>.<br><br>
-        2. En Chrome, tocá los <strong>3 puntitos (⋮)</strong> y elegí <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong>.<br><br>
-        <em>En iPhone: tocá Compartir → "Agregar a inicio".</em>
-      </p>
-      <button id="close-install-modal" type="button">ENTENDIDO</button>
-    </div>
-  </div>
 
   <div id="drawer-backdrop" class="drawer-backdrop"></div>
   <aside id="app-drawer" class="drawer" aria-label="Menú principal">
@@ -424,9 +366,9 @@
     </div>
 
     <div class="drawer-sec">Aplicación</div>
-    <button id="btn-download-menu" class="drawer-link highlight" type="button">
-      <span class="ico">📲</span><span>Descargar App</span><b>↓</b>
-    </button>
+    <a class="drawer-link highlight" href="rock%20and%20music%20goya.apk" download="Rock-and-Music-Goya.apk">
+      <span class="ico">📲</span><span>Descargar App (.APK)</span><b>↓</b>
+    </a>
 
     <div class="drawer-sec">Portal Oficial</div>
     <a class="drawer-link" href="../index.html#noticias">
@@ -500,36 +442,6 @@
 
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('sw.js').catch(function () {});
-      }
-
-      var deferredPrompt = null;
-      var modal = document.getElementById('install-modal');
-      var closeModal = document.getElementById('close-install-modal');
-      var btnMain = document.getElementById('btn-download-main');
-      var btnMenu = document.getElementById('btn-download-menu');
-
-      window.addEventListener('beforeinstallprompt', function (e) {
-        e.preventDefault();
-        deferredPrompt = e;
-      });
-
-      function handleInstall() {
-        toggleMenu(false);
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          deferredPrompt.userChoice.finally(function () {
-            deferredPrompt = null;
-          });
-        } else if (modal) {
-          modal.classList.add('open');
-        }
-      }
-
-      if (btnMain) btnMain.addEventListener('click', handleInstall);
-      if (btnMenu) btnMenu.addEventListener('click', handleInstall);
-      if (closeModal && modal) {
-        closeModal.addEventListener('click', function () { modal.classList.remove('open'); });
-        modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
       }
 
       if ('mediaSession' in navigator) {
