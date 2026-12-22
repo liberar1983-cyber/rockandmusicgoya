@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/descargar",
+      "destination": "https://githubusercontent.com",
+      "permanent": false
+    }
+  ]
+}
