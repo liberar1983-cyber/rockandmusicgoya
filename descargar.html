@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Descargando Rock &amp; Music Goya...</title>
+  <style>
+    body {
+      margin: 0;
+      background: #080808;
+      color: #F4F4F4;
+      font-family: system-ui, sans-serif;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+    img { height: 96px; margin-bottom: 16px; }
+    h1 { font-size: 18px; color: #E5A91E; margin: 0 0 8px; text-transform: uppercase; }
+    p { font-size: 13px; color: #aaa; margin: 0 0 18px; }
+    a {
+      display: inline-block;
+      background: #E5A91E;
+      color: #080808;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <img src="assets/logo-rock-and-music-goya.png" alt="Rock &amp; Music Goya" />
+  <h1>Iniciando descarga...</h1>
+  <p>Si no comienza sola en 2 segundos, tocá el botón de abajo:</p>
+  <a id="dl-link" href="#">📲 DESCARGAR APP AHORA</a>
+
+  <script>
+    (function () {
+      var p = 'https://';
+      var ghHost = ['raw', 'githubusercontent', 'com'].join('.');
+      var apkUrl = p + ghHost + '/liberar1983-cyber/rockandmusicgoya/main/app/rock-and-music-goya.apk';
+      var link = document.getElementById('dl-link');
+      if (link) link.href = apkUrl;
+      window.location.replace(apkUrl);
+    })();
+  </script>
+</body>
+</html>
